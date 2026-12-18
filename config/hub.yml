@@ -27,3 +27,8 @@ defaults:
   auto_deploy: false
   branch: "main"
   deploy_on_push: true
+
+# AI/LLM API Keys
+llm:
+  wokushop_key: ""     # Wokushop API key (sk-xxx) from llm.wokushop.com
+  anthropic_key: ""     # Anthropic API key (sk-ant-xxx) from console.anthropic.com

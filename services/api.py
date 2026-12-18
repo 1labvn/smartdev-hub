@@ -860,3 +860,213 @@ async def security_unblock_ip(ip: str, auth=Depends(verify_token)):
 async def security_resolve_event(event_id: str, auth=Depends(verify_token)):
     ok = security.resolve_event(event_id)
     return CommandResponse(success=ok, message="Event resolved" if ok else "Event not found")
+
+
+@app.get("/api/public/projects")
+async def public_project_list():
+    return runner.get_all_states()
+
+
+# --- REST API: Workspace ---
+
+import json as _json
+_ws_sessions_file = "/app/config/workspace_sessions.json"
+_ws_history_dir = "/app/config/workspace_history"
+
+def _ensure_ws_dirs():
+    import os
+    os.makedirs(_ws_history_dir, exist_ok=True)
+    if not os.path.exists(_ws_sessions_file):
+        with open(_ws_sessions_file, "w") as f:
+            _json.dump([], f)
+
+@app.get("/api/workspace/sessions")
+async def ws_get_sessions():
+    _ensure_ws_dirs()
+    try:
+        with open(_ws_sessions_file) as f:
+            sessions = _json.load(f)
+        return {"sessions": sessions}
+    except Exception:
+        return {"sessions": []}
+
+@app.post("/api/workspace/sessions")
+async def ws_create_session(request: Request):
+    _ensure_ws_dirs()
+    data = await request.json()
+    try:
+        with open(_ws_sessions_file) as f:
+            sessions = _json.load(f)
+    except Exception:
+        sessions = []
+    sessions.insert(0, data)
+    with open(_ws_sessions_file, "w") as f:
+        _json.dump(sessions, f, ensure_ascii=False)
+    return {"success": True}
+
+@app.get("/api/workspace/history/{session_id}")
+async def ws_get_history(session_id: str):
+    _ensure_ws_dirs()
+    history_file = f"{_ws_history_dir}/{session_id}.json"
+    try:
+        with open(history_file) as f:
+            history = _json.load(f)
+        return {"messages": history}
+    except Exception:
+        return {"messages": []}
+
+@app.post("/api/workspace/chat")
+async def ws_chat(request: Request):
+    data = await request.json()
+    message = data.get("message", "")
+    session_id = data.get("session_id", "default")
+    project = data.get("project", "")
+    model = data.get("model", "claude-sonnet-4")
+
+    _ensure_ws_dirs()
+    history_file = f"{_ws_history_dir}/{session_id}.json"
+    try:
+        with open(history_file) as f:
+            history = _json.load(f)
+    except Exception:
+        history = []
+    history.append({"role": "user", "content": message, "ts": __import__('datetime').datetime.now().isoformat()})
+
+    import subprocess, psutil, platform
+    msg_lower = message.lower().strip()
+    response = ""
+    terminal_output = ""
+
+    # Built-in: status
+    status_keys = ["trạng thái", "trang thai", "status", "server info", "thong tin server", "thông tin server"]
+    project_keys = ["dự án", "du an", "projects", "danh sach", "danh sách", "liệt kê", "liet ke", "list project"]
+    is_status = any(k in msg_lower for k in status_keys)
+    is_projects = any(k in msg_lower for k in project_keys)
+
+    if is_status:
+        mem = psutil.virtual_memory()
+        cpu = psutil.cpu_percent(interval=1)
+        disk = psutil.disk_usage("/")
+        uptime_s = __import__('time').time() - psutil.boot_time()
+        days, remainder = divmod(int(uptime_s), 86400)
+        hours, remainder = divmod(remainder, 3600)
+        mins, _ = divmod(remainder, 60)
+        response = f"**Trạng thái Server Mimi**\n\n**OS:** {platform.system()} {platform.release()}\n**CPU:** {cpu}% ({psutil.cpu_count()} cores)\n**RAM:** {mem.percent}% ({mem.used // (1024**3):.1f}GB / {mem.total // (1024**3):.1f}GB)\n**Ổ đĩa /:** {disk.percent}% ({disk.used // (1024**3):.1f}GB / {disk.total // (1024**3):.1f}GB)\n**Uptime:** {days}d {hours}h {mins}m"
+    elif is_projects:
+        states = runner.get_all_states()
+        projects_data = states.get("projects", states)
+        lines = ["**Danh sách dự án:**\n"]
+        for name in projects_data:
+            info = projects_data[name] if isinstance(projects_data[name], dict) else {}
+            status = info.get("status", "stopped")
+            icon = "🟢" if status == "running" else "⚪"
+            path = info.get("path", "")
+            lines.append(f"{icon} **{name}** - {status} `{path}`")
+        response = "\n".join(lines)
+    elif msg_lower.startswith(("ls ", "cat ", "git ", "df ", "free ", "pwd", "whoami", "uname", "docker ", "find ", "grep ")):
+        try:
+            cwd = f"/data/workspace/{project}" if project else "/data"
+            proc = subprocess.run(message, shell=True, capture_output=True, text=True, timeout=30, cwd=cwd)
+            terminal_output = proc.stdout + proc.stderr
+            response = f"```\n{terminal_output.strip()}\n```"
+        except Exception as e:
+            response = f"Lỗi chạy lệnh: {str(e)}"
+    else:
+        import os, httpx
+        system_prompt = "Bạn là trợ lý AI của SmartDev Hub - hệ thống quản lý dự án chạy trên server Ubuntu. Trả lời bằng tiếng Việt. Bạn có thể giúp viết code, gỡ lỗi, quản lý dự án, và điều khiển server."
+        if project:
+            system_prompt += f" Dự án hiện tại: {project} (đường dẫn: /data/workspace/{project})"
+
+        chat_history = []
+        for h in history[-10:]:
+            role = "user" if h["role"] == "user" else "assistant"
+            chat_history.append({"role": role, "content": h["content"]})
+
+        # Load API keys from env or config
+        woku_key = os.environ.get("WOKUSHOP_API_KEY", "")
+        anthropic_key = os.environ.get("ANTHROPIC_API_KEY", "")
+        if not woku_key or not anthropic_key:
+            try:
+                with open("/app/config/hub.yml") as f:
+                    import yaml
+                    cfg = yaml.safe_load(f)
+                    if not woku_key:
+                        woku_key = cfg.get("wokushop_api_key", "") or cfg.get("llm", {}).get("wokushop_key", "")
+                    if not anthropic_key:
+                        anthropic_key = cfg.get("anthropic_api_key", "") or cfg.get("llm", {}).get("anthropic_key", "")
+            except Exception:
+                pass
+
+        provider = data.get("provider", "wokushop" if woku_key else "anthropic" if anthropic_key else "")
+
+        if provider == "wokushop" and woku_key:
+            try:
+                model_id = model
+                msgs = [{"role": "system", "content": system_prompt}] + chat_history
+                async with httpx.AsyncClient(timeout=120) as client:
+                    r = await client.post(
+                        "https://llm.wokushop.com/v1/chat/completions",
+                        headers={"Authorization": f"Bearer {woku_key}", "Content-Type": "application/json"},
+                        json={"model": model_id, "messages": msgs, "max_tokens": 4096},
+                    )
+                    if r.status_code == 200:
+                        result = r.json()
+                        response = result.get("choices", [{}])[0].get("message", {}).get("content", "")
+                    else:
+                        response = f"Lỗi Wokushop API ({r.status_code}): {r.text[:300]}"
+            except Exception as e:
+                response = f"Lỗi kết nối Wokushop: {str(e)}"
+
+        elif provider == "claude-max":
+            try:
+                prompt_text = system_prompt + "\n\nLịch sử:\n"
+                for h in chat_history[-6:]:
+                    prompt_text += f"{h['role']}: {h['content']}\n"
+                prompt_text += f"user: {message}"
+                cwd = f"/data/workspace/{project}" if project else "/home/mimi"
+                proxy_host = os.environ.get("CLAUDE_PROXY_HOST", "172.17.0.1")
+                async with httpx.AsyncClient(timeout=180) as client:
+                    r = await client.post(
+                        f"http://{proxy_host}:8421/claude",
+                        json={"prompt": prompt_text, "cwd": cwd},
+                    )
+                    if r.status_code == 200:
+                        result = r.json()
+                        response = result.get("response", "")
+                        if not response and result.get("error"):
+                            response = f"Lỗi Claude Code: {result['error']}"
+                    else:
+                        response = f"Claude Proxy lỗi ({r.status_code})"
+            except httpx.ConnectError:
+                response = "Claude Proxy chưa chạy. Trên server chạy:\n```\npython3 /home/mimi/smartdev-hub/claude_proxy.py &\n```"
+            except Exception as e:
+                response = f"Lỗi Claude Max: {str(e)}"
+
+        elif provider == "anthropic" and anthropic_key:
+            try:
+                model_id = "claude-sonnet-4-20250514"
+                if "opus" in model.lower():
+                    model_id = "claude-opus-4-20250514"
+                elif "haiku" in model.lower():
+                    model_id = "claude-haiku-4-20250414"
+                async with httpx.AsyncClient(timeout=120) as client:
+                    r = await client.post(
+                        "https://api.anthropic.com/v1/messages",
+                        headers={"x-api-key": anthropic_key, "anthropic-version": "2023-06-01", "content-type": "application/json"},
+                        json={"model": model_id, "max_tokens": 4096, "system": system_prompt, "messages": chat_history},
+                    )
+                    if r.status_code == 200:
+                        result = r.json()
+                        response = result.get("content", [{}])[0].get("text", "")
+                    else:
+                        response = f"Lỗi Anthropic API ({r.status_code}): {r.text[:200]}"
+            except Exception as e:
+                response = f"Lỗi kết nối Anthropic: {str(e)}"
+        else:
+            response = "Chưa có API key. Thêm vào **config/hub.yml**:\n```\nwokushop_api_key: sk-xxx\n```\nhoặc:\n```\nanthropic_api_key: sk-ant-xxx\n```\n\nHiện hỗ trợ:\n- `trang thai server` - xem trạng thái\n- `danh sach du an` - liệt kê dự án\n- Lệnh shell: `ls`, `git status`, `df -h`"
+
+    history.append({"role": "ai", "content": response, "ts": __import__('datetime').datetime.now().isoformat()})
+    with open(history_file, "w") as f:
+        _json.dump(history, f, ensure_ascii=False)
+
+    return {"response": response, "terminal_output": terminal_output}

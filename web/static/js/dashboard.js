@@ -1483,3 +1483,261 @@ function deleteFileItem(path, name) {
         if (data.success) browseFiles(currentBrowsePath);
     }).catch(err => showToast(err.message, 'error'));
 }
+
+// ===== Workspace =====
+let wsSessions = [];
+let wsCurrentSession = 'default';
+let wsMessages = {};
+
+function wsInit() {
+    wsLoadProjects();
+    wsLoadSessions();
+    wsSelectSession(wsCurrentSession);
+}
+
+function wsLoadProjects() {
+    fetch('/api/public/projects')
+        .then(r => r.json())
+        .then(data => {
+            const sel = document.getElementById('ws-active-project');
+            const filter = document.getElementById('ws-project-filter');
+            if (!sel) return;
+            const projects = data.projects || data;
+            sel.innerHTML = '<option value="">Chọn dự án...</option>';
+            filter.innerHTML = '<option value="all">Tất cả dự án</option>';
+            Object.keys(projects).forEach(name => {
+                sel.innerHTML += `<option value="${name}">${name}</option>`;
+                filter.innerHTML += `<option value="${name}">${name}</option>`;
+            });
+        }).catch(() => {});
+}
+
+function wsLoadSessions() {
+    fetch('/api/workspace/sessions')
+        .then(r => r.json())
+        .then(data => {
+            if (data.sessions) {
+                wsSessions = data.sessions;
+                wsRenderSessions();
+            }
+        }).catch(() => {});
+}
+
+function wsRenderSessions() {
+    const list = document.getElementById('ws-sessions-list');
+    if (!list) return;
+    list.innerHTML = '';
+    const sessions = wsSessions.length ? wsSessions : [{ id: 'default', name: 'Phiên chung', preview: 'Chào mừng đến Workspace', status: 'active', time: 'Mới' }];
+    sessions.forEach(s => {
+        const active = s.id === wsCurrentSession ? 'active' : '';
+        const dotColor = s.status === 'active' ? 'dot-green' : s.status === 'working' ? 'dot-yellow' : 'dot-gray';
+        list.innerHTML += `
+            <div class="ws-session-item ${active}" data-session="${s.id}" onclick="wsSelectSession('${s.id}')">
+                <div class="ws-session-dot ${dotColor}"></div>
+                <div class="ws-session-info">
+                    <div class="ws-session-name">${s.name || s.project || 'Phiên ' + s.id.slice(0,6)}</div>
+                    <div class="ws-session-preview">${s.preview || s.last_message || ''}</div>
+                </div>
+                <span class="ws-session-time">${s.time || ''}</span>
+            </div>`;
+    });
+}
+
+function wsSelectSession(id) {
+    wsCurrentSession = id;
+    wsRenderSessions();
+    const session = wsSessions.find(s => s.id === id);
+    if (session && session.project) {
+        document.getElementById('ws-active-project').value = session.project;
+    }
+    fetch(`/api/workspace/history/${id}`)
+        .then(r => r.json())
+        .then(data => {
+            if (data.messages && data.messages.length) {
+                wsMessages[id] = data.messages.map(m => ({
+                    role: m.role === 'user' ? 'user' : 'ai',
+                    content: m.content
+                }));
+            }
+            wsRenderMessages();
+        })
+        .catch(() => wsRenderMessages());
+}
+
+function wsNewSession() {
+    const project = document.getElementById('ws-active-project').value;
+    const id = 'ws_' + Date.now().toString(36);
+    const session = { id, name: project || 'Phiên mới', project, status: 'active', preview: '', time: 'Mới' };
+    wsSessions.unshift(session);
+    wsMessages[id] = [];
+    wsCurrentSession = id;
+    wsRenderSessions();
+    wsRenderMessages();
+    fetch('/api/workspace/sessions', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(session),
+    }).catch(() => {});
+}
+
+function wsRenderMessages() {
+    const container = document.getElementById('ws-chat-messages');
+    if (!container) return;
+    const msgs = wsMessages[wsCurrentSession] || [];
+    if (!msgs.length) {
+        container.innerHTML = `
+            <div class="ws-welcome">
+                <div class="ws-welcome-logo">1LAB</div>
+                <h2>SmartDev Hub Workspace</h2>
+                <p>Chọn dự án và bắt đầu làm việc. Tôi sẽ giúp bạn viết code, gỡ lỗi, triển khai và quản lý dự án ngay trên server.</p>
+                <div class="ws-quick-actions">
+                    <button class="ws-quick-btn" onclick="wsQuickAction('status')">📊 Trạng thái server</button>
+                    <button class="ws-quick-btn" onclick="wsQuickAction('projects')">📁 Danh sách dự án</button>
+                    <button class="ws-quick-btn" onclick="wsQuickAction('deploy')">🚀 Triển khai</button>
+                    <button class="ws-quick-btn" onclick="wsQuickAction('git')">🔄 Git status</button>
+                </div>
+            </div>`;
+        return;
+    }
+    container.innerHTML = msgs.map(m => `
+        <div class="ws-msg ws-${m.role}">
+            <div class="ws-msg-avatar">${m.role === 'ai' ? 'AI' : 'K'}</div>
+            <div class="ws-msg-content">${formatWsMessage(m.content)}</div>
+        </div>`).join('');
+    container.scrollTop = container.scrollHeight;
+}
+
+function formatWsMessage(text) {
+    return text
+        .replace(/```(\w*)\n([\s\S]*?)```/g, '<pre><code class="lang-$1">$2</code></pre>')
+        .replace(/`([^`]+)`/g, '<code>$1</code>')
+        .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+        .replace(/\n/g, '<br>');
+}
+
+function wsSendMessage() {
+    const input = document.getElementById('ws-chat-input');
+    const text = input.value.trim();
+    if (!text) return;
+    if (!wsMessages[wsCurrentSession]) wsMessages[wsCurrentSession] = [];
+    wsMessages[wsCurrentSession].push({ role: 'user', content: text });
+    input.value = '';
+    wsAutoResize(input);
+    wsRenderMessages();
+    document.getElementById('ws-status-text').textContent = 'Đang xử lý...';
+    document.getElementById('ws-send-btn').disabled = true;
+
+    const project = document.getElementById('ws-active-project').value;
+    const provider = document.getElementById('ws-provider-select')?.value || 'wokushop';
+    fetch('/api/workspace/chat', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ message: text, session_id: wsCurrentSession, project, model: document.getElementById('ws-model-select').value, provider }),
+    })
+    .then(r => r.json())
+    .then(data => {
+        if (data.response) {
+            wsMessages[wsCurrentSession].push({ role: 'ai', content: data.response });
+            wsRenderMessages();
+        }
+        if (data.terminal_output) {
+            const term = document.getElementById('ws-terminal-output');
+            if (term) term.innerHTML = `<pre>${data.terminal_output}</pre>`;
+            document.getElementById('ws-terminal-panel').style.display = 'block';
+        }
+        const idx = wsSessions.findIndex(s => s.id === wsCurrentSession);
+        if (idx >= 0) {
+            wsSessions[idx].preview = text.slice(0, 50);
+            wsSessions[idx].time = new Date().toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' });
+            wsRenderSessions();
+        }
+    })
+    .catch(err => {
+        wsMessages[wsCurrentSession].push({ role: 'ai', content: 'Lỗi kết nối: ' + err.message });
+        wsRenderMessages();
+    })
+    .finally(() => {
+        document.getElementById('ws-status-text').textContent = 'Sẵn sàng';
+        document.getElementById('ws-send-btn').disabled = false;
+    });
+}
+
+function wsHandleKey(e) {
+    if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); wsSendMessage(); }
+}
+
+function wsAutoResize(el) {
+    el.style.height = 'auto';
+    el.style.height = Math.min(el.scrollHeight, 120) + 'px';
+}
+
+function wsToggleTerminal() {
+    const panel = document.getElementById('ws-terminal-panel');
+    panel.style.display = panel.style.display === 'none' ? 'block' : 'none';
+}
+
+function wsQuickAction(action) {
+    const prompts = {
+        status: 'Hiển thị trạng thái server hiện tại',
+        projects: 'Liệt kê tất cả dự án đang quản lý',
+        deploy: 'Hướng dẫn triển khai dự án',
+        git: 'Kiểm tra git status cho dự án đang chọn',
+    };
+    document.getElementById('ws-chat-input').value = prompts[action] || '';
+    wsSendMessage();
+}
+
+function wsAttachFile() {
+    showToast('Tính năng đính kèm file sẽ có trong phiên bản tiếp theo', 'info');
+}
+
+function wsChangeProject() {
+    const project = document.getElementById('ws-active-project').value;
+    if (project) {
+        document.getElementById('ws-chat-title').textContent = project;
+    } else {
+        document.getElementById('ws-chat-title').textContent = 'Workspace';
+    }
+}
+
+function wsChangeProvider() {
+    const provider = document.getElementById('ws-provider-select').value;
+    const modelSelect = document.getElementById('ws-model-select');
+    const wokuModels = [
+        { value: 'deepseek-v4.1-flash', label: 'DeepSeek V4.1 Flash' },
+        { value: 'claude-sonnet-5-5', label: 'Claude Sonnet 5.5' },
+        { value: 'claude-sonnet-4-6', label: 'Claude Sonnet 4.6' },
+        { value: 'claude-opus-5-5', label: 'Claude Opus 5.5' },
+        { value: 'claude-opus-4-6', label: 'Claude Opus 4.6' },
+        { value: 'claude-fable-5-2', label: 'Claude Fable 5.2' },
+        { value: 'deepseek-v4-pro', label: 'DeepSeek V4 Pro' },
+        { value: 'gpt-6.2-sol', label: 'GPT 6.2 Sol' },
+        { value: 'gemini-3.8-flash', label: 'Gemini 3.8 Flash' },
+        { value: 'grok-4', label: 'Grok 4' },
+    ];
+    const claudeMaxModels = [
+        { value: 'sonnet', label: 'Claude Sonnet (Max)' },
+        { value: 'opus', label: 'Claude Opus (Max)' },
+        { value: 'haiku', label: 'Claude Haiku (Max)' },
+    ];
+    const anthropicModels = [
+        { value: 'claude-sonnet-4-20250514', label: 'Claude Sonnet 4' },
+        { value: 'claude-opus-4-20250514', label: 'Claude Opus 4' },
+        { value: 'claude-haiku-4-20250414', label: 'Claude Haiku 4' },
+    ];
+    const models = provider === 'wokushop' ? wokuModels : provider === 'claude-max' ? claudeMaxModels : anthropicModels;
+    modelSelect.innerHTML = models.map(m => `<option value="${m.value}">${m.label}</option>`).join('');
+}
+
+function wsFilterSessions() {
+    const filter = document.getElementById('ws-project-filter').value;
+    const items = document.querySelectorAll('.ws-session-item');
+    items.forEach(item => {
+        if (filter === 'all') { item.style.display = 'flex'; return; }
+        const session = wsSessions.find(s => s.id === item.dataset.session);
+        item.style.display = (session && session.project === filter) ? 'flex' : 'none';
+    });
+}
+
+// Init workspace when page loads
+if (document.getElementById('page-workspace')) wsInit();

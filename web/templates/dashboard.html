@@ -8,7 +8,7 @@
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="theme-color" content="#0f172a">
     <link rel="manifest" href="/static/manifest.json">
-    <link rel="stylesheet" href="/static/css/dashboard.css?v=11">
+    <link rel="stylesheet" href="/static/css/dashboard.css?v=16">
 </head>
 <body>
     <div id="app">
@@ -16,7 +16,11 @@
         <aside class="sidebar" id="sidebar">
             <div class="sidebar-top">
                 <nav class="sidebar-nav">
-                    <a class="nav-item active" data-page="dashboard" onclick="switchPage('dashboard')">
+                    <a class="nav-item active" data-page="workspace" onclick="switchPage('workspace')">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/><path d="M7 8h3M7 11h5"/></svg>
+                        <span>Workspace</span>
+                    </a>
+                    <a class="nav-item" data-page="dashboard" onclick="switchPage('dashboard')">
                         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
                         <span>Trang ch&#7911;</span>
                     </a>
@@ -109,8 +113,106 @@
 
             <!-- Page Content -->
             <main class="main-content">
+                <!-- ===== Workspace Page ===== -->
+                <div id="page-workspace" class="page active">
+                    <div class="workspace-layout">
+                        <div class="ws-sessions-panel">
+                            <div class="ws-sessions-header">
+                                <h3>Phiên làm việc</h3>
+                                <button class="btn btn-sm btn-primary" onclick="wsNewSession()" title="Phiên mới">+ Mới</button>
+                            </div>
+                            <div class="ws-project-filter">
+                                <select id="ws-project-filter" onchange="wsFilterSessions()">
+                                    <option value="all">Tất cả dự án</option>
+                                </select>
+                            </div>
+                            <div class="ws-sessions-list" id="ws-sessions-list">
+                                <div class="ws-session-item active" data-session="default">
+                                    <div class="ws-session-dot dot-green"></div>
+                                    <div class="ws-session-info">
+                                        <div class="ws-session-name">Phiên chung</div>
+                                        <div class="ws-session-preview">Chào mừng đến Workspace</div>
+                                    </div>
+                                    <span class="ws-session-time">Mới</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="ws-chat-panel">
+                            <div class="ws-chat-header">
+                                <div class="ws-chat-header-left">
+                                    <span class="ws-chat-title" id="ws-chat-title">Workspace</span>
+                                    <select id="ws-active-project" onchange="wsChangeProject()" class="ws-project-select">
+                                        <option value="">Chọn dự án...</option>
+                                    </select>
+                                </div>
+                                <div class="ws-chat-header-right">
+                                    <select id="ws-provider-select" class="ws-model-select" onchange="wsChangeProvider()">
+                                        <option value="wokushop">Wokushop</option>
+                                        <option value="claude-max">Claude Max</option>
+                                        <option value="anthropic">Anthropic API</option>
+                                    </select>
+                                    <select id="ws-model-select" class="ws-model-select">
+                                        <option value="deepseek-v4.1-flash">DeepSeek V4.1 Flash</option>
+                                        <option value="claude-sonnet-5-5">Claude Sonnet 5.5</option>
+                                        <option value="claude-sonnet-4-6">Claude Sonnet 4.6</option>
+                                        <option value="claude-opus-5-5">Claude Opus 5.5</option>
+                                        <option value="claude-opus-4-6">Claude Opus 4.6</option>
+                                        <option value="claude-fable-5-2">Claude Fable 5.2</option>
+                                        <option value="deepseek-v4-pro">DeepSeek V4 Pro</option>
+                                        <option value="gpt-6.2-sol">GPT 6.2 Sol</option>
+                                        <option value="gemini-3.8-flash">Gemini 3.8 Flash</option>
+                                        <option value="grok-4">Grok 4</option>
+                                    </select>
+                                    <button class="btn btn-sm btn-icon" onclick="wsToggleTerminal()" title="Terminal">
+                                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="ws-chat-messages" id="ws-chat-messages">
+                                <div class="ws-welcome">
+                                    <div class="ws-welcome-logo">1LAB</div>
+                                    <h2>SmartDev Hub Workspace</h2>
+                                    <p>Chọn dự án và bắt đầu làm việc. Tôi sẽ giúp bạn viết code, gỡ lỗi, triển khai và quản lý dự án ngay trên server.</p>
+                                    <div class="ws-quick-actions">
+                                        <button class="ws-quick-btn" onclick="wsQuickAction('status')">📊 Trạng thái server</button>
+                                        <button class="ws-quick-btn" onclick="wsQuickAction('projects')">📁 Danh sách dự án</button>
+                                        <button class="ws-quick-btn" onclick="wsQuickAction('deploy')">🚀 Triển khai</button>
+                                        <button class="ws-quick-btn" onclick="wsQuickAction('git')">🔄 Git status</button>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="ws-terminal-panel" id="ws-terminal-panel" style="display:none">
+                                <div class="ws-terminal-header">
+                                    <span>Terminal</span>
+                                    <button class="btn btn-sm btn-icon" onclick="wsToggleTerminal()">✕</button>
+                                </div>
+                                <div class="ws-terminal-output" id="ws-terminal-output">
+                                    <pre>mimi@server:~$ </pre>
+                                </div>
+                            </div>
+                            <div class="ws-chat-input-area">
+                                <div class="ws-chat-input-wrapper">
+                                    <textarea id="ws-chat-input" placeholder="Nhập lệnh hoặc câu hỏi... (Enter để gửi, Shift+Enter xuống dòng)" rows="1" onkeydown="wsHandleKey(event)" oninput="wsAutoResize(this)"></textarea>
+                                    <div class="ws-chat-input-buttons">
+                                        <button class="btn btn-sm btn-icon" onclick="wsAttachFile()" title="Đính kèm file">
+                                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21.44 11.05l-9.19 9.19a6 6 0 01-8.49-8.49l9.19-9.19a4 4 0 015.66 5.66l-9.2 9.19a2 2 0 01-2.83-2.83l8.49-8.48"/></svg>
+                                        </button>
+                                        <button class="ws-send-btn" onclick="wsSendMessage()" id="ws-send-btn">
+                                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+                                        </button>
+                                    </div>
+                                </div>
+                                <div class="ws-input-footer">
+                                    <span id="ws-status-text">Sẵn sàng</span>
+                                    <span id="ws-token-count"></span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
                 <!-- ===== Dashboard Page ===== -->
-                <div id="page-dashboard" class="page active">
+                <div id="page-dashboard" class="page">
                     <div class="page-header">
                         <div>
                             <h1 class="page-title">
@@ -1244,6 +1346,6 @@
         <div class="sidebar-overlay" id="sidebar-overlay" onclick="toggleSidebar()"></div>
     </div>
 
-    <script src="/static/js/dashboard.js?v=11"></script>
+    <script src="/static/js/dashboard.js?v=16"></script>
 </body>
 </html>

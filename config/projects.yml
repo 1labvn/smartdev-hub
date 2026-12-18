@@ -1,51 +1,145 @@
 # SmartDev Hub - Project Definitions
 # ====================================
-# Define all projects you want to manage here.
-#
-# Each project has:
-#   repo:        GitHub repo (owner/name)
-#   branch:      Branch to track (default: main)
-#   auto_sync:   Auto-pull on changes (default: true)
-#   auto_deploy: Auto-deploy on push (default: false)
-#   run_cmd:     Command to start the project
-#   build_cmd:   Build command before deploy
-#   deploy_cmd:  Deploy command
-#   port:        Port the project runs on
-#   env:         Environment variables
-#   docker:      Use Docker container (default: false)
-#   health_url:  URL to check if project is healthy
 
 projects:
-  # Example project - uncomment and modify:
-  #
-  # my-webapp:
-  #   repo: "myuser/my-webapp"
-  #   branch: "main"
-  #   auto_sync: true
-  #   auto_deploy: true
-  #   run_cmd: "npm start"
-  #   build_cmd: "npm ci && npm run build"
-  #   deploy_cmd: "pm2 restart my-webapp"
-  #   port: 3000
-  #   env:
-  #     NODE_ENV: "production"
-  #     DATABASE_URL: "postgresql://localhost:5432/mydb"
-  #   health_url: "http://localhost:3000/health"
-  #
-  # my-api:
-  #   repo: "myuser/my-api"
-  #   branch: "main"
-  #   auto_sync: true
-  #   auto_deploy: true
-  #   run_cmd: "python -m uvicorn main:app --host 0.0.0.0 --port 8000"
-  #   build_cmd: "pip install -r requirements.txt"
-  #   deploy_cmd: "systemctl restart my-api"
-  #   port: 8000
-  #   docker: true
-  #   health_url: "http://localhost:8000/health"
-  #
-  # my-bot:
-  #   repo: "myuser/my-bot"
-  #   branch: "main"
-  #   run_cmd: "python bot.py"
-  #   auto_deploy: true
+  # === Dự án đã có sẵn trên server /data ===
+  SmartDev:
+    path: "/data/SmartDev"
+    branch: "main"
+    auto_sync: false
+    auto_deploy: false
+
+  SmartOffice:
+    path: "/data/SmartOffice"
+    branch: "main"
+    auto_sync: false
+    auto_deploy: false
+
+  RytazGym:
+    path: "/data/RytazGym"
+    branch: "main"
+    auto_sync: false
+    auto_deploy: false
+
+  LynkCo06:
+    path: "/data/LynkCo06"
+    branch: "main"
+    auto_sync: false
+    auto_deploy: false
+
+  # === Dự án copy từ Desktop ===
+  1LAB:
+    path: "/data/workspace/1LAB"
+    repo: "1labvn/1LAB"
+    branch: "main"
+    auto_sync: true
+    auto_deploy: false
+    run_cmd: "python main.py"
+    build_cmd: "pip install -r requirements.txt"
+
+  1LAB-Robots-App:
+    path: "/data/workspace/1LAB-Robots-App"
+    repo: "1labvn/1lab-app-rn"
+    branch: "main"
+    auto_sync: true
+    auto_deploy: false
+    run_cmd: "npx expo start"
+    build_cmd: "npm install"
+
+  1LAB-Robots-iOS:
+    path: "/data/workspace/1LAB-Robots-iOS"
+    branch: "main"
+    auto_sync: false
+    auto_deploy: false
+
+  1lab-photo:
+    path: "/data/workspace/1lab-photo"
+    branch: "main"
+    auto_sync: false
+    auto_deploy: false
+
+  1LAB-Photo-Album:
+    path: "/data/workspace/1LAB-Photo-Album"
+    branch: "main"
+    auto_sync: false
+    auto_deploy: false
+
+  Rytaz:
+    path: "/data/workspace/Rytaz"
+    branch: "main"
+    auto_sync: false
+    auto_deploy: false
+
+  Seagull:
+    path: "/data/workspace/Seagull"
+    branch: "main"
+    auto_sync: false
+    auto_deploy: false
+
+  Massage-chair:
+    path: "/data/workspace/Massage-chair"
+    branch: "main"
+    auto_sync: false
+    auto_deploy: false
+
+  greentouch-backend:
+    path: "/data/workspace/greentouch-backend"
+    branch: "main"
+    auto_sync: false
+    auto_deploy: false
+    run_cmd: "node index.js"
+    build_cmd: "npm install"
+
+  huyhoang-crm:
+    path: "/data/workspace/huyhoang-crm"
+    branch: "main"
+    auto_sync: false
+    auto_deploy: false
+
+  coloa:
+    path: "/data/workspace/coloa"
+    branch: "main"
+    auto_sync: false
+    auto_deploy: false
+
+  preorder:
+    path: "/data/workspace/preorder"
+    branch: "main"
+    auto_sync: false
+    auto_deploy: false
+
+  axel:
+    path: "/data/workspace/axel"
+    branch: "main"
+    auto_sync: false
+    auto_deploy: false
+
+  game-pickleball:
+    path: "/data/workspace/game pickleball"
+    branch: "main"
+    auto_sync: false
+    auto_deploy: false
+
+  robot-cami:
+    path: "/data/workspace/robot cami"
+    branch: "main"
+    auto_sync: false
+    auto_deploy: false
+
+  AI-Office:
+    path: "/data/workspace/AI Office"
+    branch: "main"
+    auto_sync: false
+    auto_deploy: false
+
+  1LAB-Office:
+    path: "/data/workspace/1LAB-Office"
+    branch: "main"
+    auto_sync: false
+    auto_deploy: false
+
+  1LAB-Office-SmartOffice:
+    path: "/data/workspace/1LAB-Office-SmartOffice"
+    branch: "main"
+    auto_sync: false
+    auto_deploy: false
