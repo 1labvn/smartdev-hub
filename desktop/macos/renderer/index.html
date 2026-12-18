@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>1LAB – SmartDev Hub</title>
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' ws: wss: http: https:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; img-src 'self' data: http: https:;">
+    <link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body>
+    <div id="app">
+        <!-- Titlebar drag region for macOS -->
+        <div class="titlebar-drag" id="titlebar-drag"></div>
+
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="sidebar-brand">
+                    <span class="brand-logo">1LAB</span>
+                    <div class="brand-text">
+                        <span class="brand-name">SmartDev Hub</span>
+                        <span class="brand-version">v1.0.0</span>
+                    </div>
+                </div>
+            </div>
+            <div class="sidebar-top">
+                <nav class="sidebar-nav">
+                    <a class="nav-item active" data-page="dashboard" onclick="switchPage('dashboard')">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+                        <span>Dashboard</span>
+                        <kbd class="nav-shortcut">&#8984;1</kbd>
+                    </a>
+                    <a class="nav-item" data-page="projects" onclick="switchPage('projects')">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+                        <span>D&#7921; &#225;n</span>
+                        <kbd class="nav-shortcut">&#8984;2</kbd>
+                    </a>
+                    <a class="nav-item" data-page="logs" onclick="switchPage('logs')">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+                        <span>Nh&#7853;t k&#253; & Terminal</span>
+                        <kbd class="nav-shortcut">&#8984;3</kbd>
+                    </a>
+                    <a class="nav-item" data-page="ai" onclick="switchPage('ai')">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+                        <span>AI Chat</span>
+                        <kbd class="nav-shortcut">&#8984;4</kbd>
+                    </a>
+                    <a class="nav-item" data-page="claude" onclick="switchPage('claude')">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+                        <span>Claude Code</span>
+                        <kbd class="nav-shortcut">&#8984;5</kbd>
+                    </a>
+                    <a class="nav-item" data-page="github" onclick="switchPage('github')">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 00-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0020 4.77 5.07 5.07 0 0019.91 1S18.73.65 16 2.48a13.38 13.38 0 00-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 005 4.77a5.44 5.44 0 00-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 009 18.13V22"/></svg>
+                        <span>&#272;&#7891;ng b&#7897; GitHub</span>
+                    </a>
+                    <a class="nav-item" data-page="settings" onclick="switchPage('settings')">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg>
+                        <span>C&#224;i &#273;&#7863;t</span>
+                    </a>
+                </nav>
+            </div>
+            <div class="sidebar-bottom">
+                <div class="server-info-box">
+                    <div class="server-status-line">
+                        <span class="status-dot dot-green" id="sidebar-status-dot"></span>
+                        <span id="sidebar-server-status">M&#225;y ch&#7911; &#273;&#227; k&#7871;t n&#7889;i</span>
+                    </div>
+                    <div class="server-detail" id="sidebar-os">Ubuntu 24.04 LTS</div>
+                    <div class="server-detail" id="sidebar-ip">192.168.1.100</div>
+                    <div class="server-detail">
+                        <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                        Ho&#7841;t &#273;&#7897;ng: <span id="sidebar-uptime">7d 14h 26m</span>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <div class="main-wrapper">
+            <!-- Top Header -->
+            <header class="topbar">
+                <div class="topbar-left">
+                    <div class="topbar-brand">
+                        <span class="brand-logo">1LAB</span>
+                        <span class="brand-name">SmartDev Hub</span>
+                    </div>
+                    <div class="topbar-status">
+                        <span class="status-indicator" id="topbar-server-status">
+                            <span class="status-dot dot-green"></span>
+                            Server: <span class="status-text-green">K&#7871;t n&#7889;i</span>
+                        </span>
+                        <span class="status-indicator" id="topbar-ws-status">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12.55a11 11 0 0114.08 0"/><path d="M1.42 9a16 16 0 0121.16 0"/><path d="M8.53 16.11a6 6 0 016.95 0"/><circle cx="12" cy="20" r="1"/></svg>
+                            WebSocket: <span class="status-text-green">K&#7871;t n&#7889;i</span>
+                        </span>
+                    </div>
+                </div>
+                <div class="topbar-right">
+                    <button class="topbar-btn" title="T&#236;m ki&#7871;m (&#8984;F)">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                    </button>
+                    <button class="topbar-btn" id="notification-btn" title="Th&#244;ng b&#225;o">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 01-3.46 0"/></svg>
+                        <span class="notification-badge" id="notif-badge">0</span>
+                    </button>
+                    <button class="topbar-btn theme-toggle" onclick="toggleTheme()" title="Ch&#7871; &#273;&#7897; giao di&#7879;n">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
+                    </button>
+                    <div class="user-menu">
+                        <div class="user-avatar">A</div>
+                        <span class="user-name">admin</span>
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Page Content -->
+            <main class="main-content">
+                <!-- Dashboard Page -->
+                <div id="page-dashboard" class="page active">
+                    <div class="page-header">
+                        <div>
+                            <h1 class="page-title">Dashboard</h1>
+                            <p class="page-subtitle">1LAB - SmartDev Hub &middot; Qu&#7843;n l&#253; v&#224; ph&#225;t tri&#7875;n AI t&#7915; xa</p>
+                        </div>
+                        <div class="page-actions">
+                            <button class="btn btn-icon" onclick="fetchSystemStats()" title="L&#224;m m&#7899;i">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 11-2.12-9.36L23 10"/></svg>
+                            </button>
+                            <button class="btn btn-outline" onclick="syncAll()">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 11-2.12-9.36L23 10"/></svg>
+                                &#272;&#7891;ng b&#7897; t&#7845;t c&#7843;
+                            </button>
+                            <button class="btn btn-primary" onclick="showProjectModal()">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                                Th&#234;m d&#7921; &#225;n
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- System Stats Bar -->
+                    <div class="system-status-bar">
+                        <div class="status-card">
+                            <div class="status-card-icon cpu-icon">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><line x1="9" y1="1" x2="9" y2="4"/><line x1="15" y1="1" x2="15" y2="4"/><line x1="9" y1="20" x2="9" y2="23"/><line x1="15" y1="20" x2="15" y2="23"/><line x1="20" y1="9" x2="23" y2="9"/><line x1="20" y1="14" x2="23" y2="14"/><line x1="1" y1="9" x2="4" y2="9"/><line x1="1" y1="14" x2="4" y2="14"/></svg>
+                            </div>
+                            <div class="status-card-info">
+                                <span class="status-card-label">CPU</span>
+                                <span class="status-card-value" id="cpu-usage">28%</span>
+                            </div>
+                            <div class="status-card-bar"><div class="bar-fill bar-green" id="cpu-bar" style="width:28%"></div></div>
+                        </div>
+                        <div class="status-card">
+                            <div class="status-card-icon ram-icon">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="6" width="20" height="12" rx="2"/><line x1="6" y1="6" x2="6" y2="18"/><line x1="10" y1="6" x2="10" y2="18"/><line x1="14" y1="6" x2="14" y2="18"/><line x1="18" y1="6" x2="18" y2="18"/></svg>
+                            </div>
+                            <div class="status-card-info">
+                                <span class="status-card-label">RAM</span>
+                                <span class="status-card-value" id="ram-usage">46%</span>
+                            </div>
+                            <div class="status-card-bar"><div class="bar-fill bar-blue" id="ram-bar" style="width:46%"></div></div>
+                        </div>
+                        <div class="status-card">
+                            <div class="status-card-icon disk-icon">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
+                            </div>
+                            <div class="status-card-info">
+                                <span class="status-card-label">Disk</span>
+                                <span class="status-card-value" id="disk-usage">62%</span>
+                            </div>
+                            <div class="status-card-bar"><div class="bar-fill bar-blue" id="disk-bar" style="width:62%"></div></div>
+                        </div>
+                        <div class="status-card">
+                            <div class="status-card-icon uptime-icon">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                            </div>
+                            <div class="status-card-info">
+                                <span class="status-card-label">Ho&#7841;t &#273;&#7897;ng</span>
+                                <span class="status-card-value" id="uptime-value">7d 14h 26m</span>
+                            </div>
+                        </div>
+                        <div class="status-card">
+                            <div class="status-card-icon projects-icon">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 19a2 2 0 01-2 2H4a2 2 0 01-2-2V5a2 2 0 012-2h5l2 3h9a2 2 0 012 2z"/></svg>
+                            </div>
+                            <div class="status-card-info">
+                                <span class="status-card-label">D&#7921; &#225;n</span>
+                                <span class="status-card-value" id="projects-count">4 / 6</span>
+                            </div>
+                        </div>
+                        <div class="status-card">
+                            <div class="status-card-icon ws-icon">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12.55a11 11 0 0114.08 0"/><path d="M1.42 9a16 16 0 0121.16 0"/><path d="M8.53 16.11a6 6 0 016.95 0"/><circle cx="12" cy="20" r="1"/></svg>
+                            </div>
+                            <div class="status-card-info">
+                                <span class="status-card-label">WebSocket</span>
+                                <span class="status-card-value"><span class="badge badge-success" id="ws-badge">K&#7871;t n&#7889;i</span></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Projects Section -->
+                    <div class="section-header">
+                        <h2 class="section-title">D&#7921; &#225;n</h2>
+                        <div class="section-tabs">
+                            <button class="filter-btn active" onclick="filterDashboardProjects('all')">T&#7845;t c&#7843; (<span id="dash-count-all">6</span>)</button>
+                            <button class="filter-btn" onclick="filterDashboardProjects('running')">&#272;ang ch&#7841;y (<span id="dash-count-running">4</span>)</button>
+                            <button class="filter-btn" onclick="filterDashboardProjects('stopped')">&#272;&#227; d&#7915;ng (<span id="dash-count-stopped">1</span>)</button>
+                            <button class="filter-btn" onclick="filterDashboardProjects('building')">&#272;ang build (<span id="dash-count-building">1</span>)</button>
+                        </div>
+                        <div class="section-view-toggle">
+                            <button class="view-btn active" title="L&#432;&#7899;i">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+                            </button>
+                            <button class="view-btn" title="Danh s&#225;ch">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="project-grid" id="project-list">
+                        <div class="empty-state">
+                            <p>&#272;ang k&#7871;t n&#7889;i &#273;&#7871;n server...</p>
+                        </div>
+                    </div>
+
+                    <!-- Bottom Row: Activity + Quick Actions -->
+                    <div class="dashboard-bottom-grid">
+                        <!-- Recent Activity -->
+                        <div class="activity-section">
+                            <div class="activity-header">
+                                <h2 class="section-title">
+                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+                                    Ho&#7841;t &#273;&#7897;ng g&#7847;n &#273;&#226;y
+                                </h2>
+                                <a href="#" class="view-all-link" onclick="switchPage('logs')">Xem t&#7845;t c&#7843; &rarr;</a>
+                            </div>
+                            <div class="activity-list" id="activity-list">
+                                <div class="activity-empty">&#272;ang t&#7843;i ho&#7841;t &#273;&#7897;ng...</div>
+                            </div>
+                        </div>
+
+                        <!-- Quick Actions -->
+                        <div class="quick-actions-section">
+                            <h2 class="section-title">Thao t&#225;c nhanh</h2>
+                            <div class="quick-actions-grid">
+                                <button class="quick-action-btn" onclick="syncAll()">
+                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 11-2.12-9.36L23 10"/></svg>
+                                    <span class="qa-label">&#272;&#7891;ng b&#7897; t&#7845;t c&#7843;</span>
+                                    <kbd class="qa-shortcut">&#8984;&#8679;S</kbd>
+                                </button>
+                                <button class="quick-action-btn" onclick="switchPage('logs')">
+                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+                                    <span class="qa-label">M&#7903; Terminal</span>
+                                    <kbd class="qa-shortcut">&#8984;T</kbd>
+                                </button>
+                                <button class="quick-action-btn" onclick="switchPage('ai')">
+                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+                                    <span class="qa-label">AI Chat</span>
+                                    <kbd class="qa-shortcut">&#8984;4</kbd>
+                                </button>
+                                <button class="quick-action-btn" onclick="switchPage('claude')">
+                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+                                    <span class="qa-label">Claude Code</span>
+                                    <kbd class="qa-shortcut">&#8984;5</kbd>
+                                </button>
+                                <button class="quick-action-btn" onclick="switchPage('github')">
+                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 00-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0020 4.77"/></svg>
+                                    <span class="qa-label">GitHub Sync</span>
+                                </button>
+                                <button class="quick-action-btn" onclick="switchPage('settings')">
+                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33"/></svg>
+                                    <span class="qa-label">C&#224;i &#273;&#7863;t</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Projects Page -->
+                <div id="page-projects" class="page">
+                    <div class="page-header">
+                        <div>
+                            <h1 class="page-title">D&#7921; &#225;n</h1>
+                            <p class="page-subtitle">Qu&#7843;n l&#253;, ch&#7841;y, build v&#224; deploy d&#7921; &#225;n tr&#234;n server</p>
+                        </div>
+                        <div class="page-actions">
+                            <button class="btn btn-icon" onclick="fetchProjects()" title="L&#224;m m&#7899;i">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 11-2.12-9.36L23 10"/></svg>
+                            </button>
+                            <button class="btn btn-primary" onclick="showProjectModal()">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                                Th&#234;m d&#7921; &#225;n
+                            </button>
+                        </div>
+                    </div>
+                    <div class="project-grid" id="project-list-full"></div>
+                </div>
+
+                <!-- Logs & Terminal Page -->
+                <div id="page-logs" class="page">
+                    <div class="page-header">
+                        <div>
+                            <h1 class="page-title">Nh&#7853;t k&#253; & Terminal</h1>
+                            <p class="page-subtitle">Xem nh&#7853;t k&#253; th&#7901;i gian th&#7921;c v&#224; truy c&#7853;p terminal server</p>
+                        </div>
+                    </div>
+                    <div class="terminal-container-full">
+                        <div class="terminal-output" id="logs-output"></div>
+                        <div class="terminal-input-row">
+                            <span class="terminal-prompt">$</span>
+                            <input type="text" id="terminal-input" placeholder="Nh&#7853;p l&#7879;nh..." onkeydown="if(event.key==='Enter')execCommand()">
+                            <button class="btn btn-primary btn-sm" onclick="execCommand()">Ch&#7841;y</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- AI Chat Page -->
+                <div id="page-ai" class="page">
+                    <div class="page-header">
+                        <div>
+                            <h1 class="page-title">AI Chat</h1>
+                            <p class="page-subtitle">Tr&#7907; l&#253; AI cho ph&#225;t tri&#7875;n v&#224; qu&#7843;n l&#253; d&#7921; &#225;n</p>
+                        </div>
+                    </div>
+                    <div class="chat-container">
+                        <div class="chat-messages" id="chat-messages">
+                            <div class="chat-welcome">
+                                <h3>Ch&#224;o m&#7915;ng &#273;&#7871;n v&#7899;i AI Chat</h3>
+                                <p>&#272;&#7863;t c&#226;u h&#7887;i, vi&#7871;t code ho&#7863;c g&#7905; l&#7895;i d&#7921; &#225;n c&#7911;a b&#7841;n.</p>
+                            </div>
+                        </div>
+                        <div class="chat-input-area">
+                            <div class="chat-input-row">
+                                <input type="text" id="chat-input" placeholder="H&#7887;i b&#7845;t k&#7923; &#273;i&#7873;u g&#236;..." onkeydown="if(event.key==='Enter'&&!event.shiftKey)sendChat()">
+                                <button class="btn btn-primary btn-send" onclick="sendChat()">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Claude Code Page -->
+                <div id="page-claude" class="page">
+                    <div class="page-header">
+                        <div>
+                            <h1 class="page-title">Claude Code <span class="badge badge-accent">Beta</span></h1>
+                            <p class="page-subtitle">Ch&#7841;y Claude tr&#234;n server &#273;&#7875; ph&#225;t tri&#7875;n v&#224; t&#7921; &#273;&#7897;ng h&#243;a d&#7921; &#225;n</p>
+                        </div>
+                    </div>
+                    <div class="claude-form">
+                        <div class="form-group">
+                            <label>D&#7921; &#225;n</label>
+                            <select id="claude-project"><option value="">Ch&#7885;n d&#7921; &#225;n...</option></select>
+                        </div>
+                        <div class="form-group">
+                            <label>L&#7879;nh / Y&#234;u c&#7847;u</label>
+                            <textarea id="claude-input" rows="4" placeholder="M&#244; t&#7843; nh&#7919;ng g&#236; Claude c&#7847;n th&#7921;c hi&#7879;n..."></textarea>
+                        </div>
+                        <div class="claude-form-actions">
+                            <button class="btn btn-primary" onclick="runClaude()">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                                Ch&#7841;y
+                            </button>
+                        </div>
+                    </div>
+                    <div class="terminal-output" id="claude-output" style="min-height:200px;margin-top:16px"></div>
+                </div>
+
+                <!-- GitHub Sync Page -->
+                <div id="page-github" class="page">
+                    <div class="page-header">
+                        <div>
+                            <h1 class="page-title">&#272;&#7891;ng b&#7897; GitHub</h1>
+                            <p class="page-subtitle">&#272;&#7891;ng b&#7897; m&#227; ngu&#7891;n v&#224; t&#7921; &#273;&#7897;ng deploy t&#7915; GitHub</p>
+                        </div>
+                        <div class="page-actions">
+                            <button class="btn btn-primary" onclick="syncAll()">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 11-2.12-9.36L23 10"/></svg>
+                                &#272;&#7891;ng b&#7897; t&#7845;t c&#7843;
+                            </button>
+                        </div>
+                    </div>
+                    <div class="github-table-section">
+                        <table class="data-table" id="github-sync-table">
+                            <thead><tr><th>#</th><th>D&#7921; &#225;n</th><th>Nh&#225;nh</th><th>&#272;&#7891;ng b&#7897; l&#7847;n cu&#7889;i</th><th>Tr&#7841;ng th&#225;i</th><th>H&#224;nh &#273;&#7897;ng</th></tr></thead>
+                            <tbody id="github-sync-tbody">
+                                <tr><td colspan="6" class="empty-cell">&#272;ang t&#7843;i...</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Settings Page -->
+                <div id="page-settings" class="page">
+                    <div class="page-header">
+                        <div>
+                            <h1 class="page-title">C&#224;i &#273;&#7863;t</h1>
+                            <p class="page-subtitle">C&#7845;u h&#236;nh k&#7871;t n&#7889;i, th&#244;ng b&#225;o v&#224; giao di&#7879;n</p>
+                        </div>
+                    </div>
+                    <div class="settings-grid">
+                        <div class="settings-card">
+                            <h3>K&#7871;t n&#7889;i Server</h3>
+                            <div class="form-group">
+                                <label>URL Server</label>
+                                <input type="text" id="settings-server-url" placeholder="http://192.168.68.103:8420">
+                            </div>
+                            <div class="form-group">
+                                <label>API Token</label>
+                                <input type="password" id="settings-api-token" placeholder="API Token">
+                            </div>
+                            <button class="btn btn-primary" onclick="saveServerSettings()">L&#432;u c&#224;i &#273;&#7863;t</button>
+                        </div>
+                        <div class="settings-card">
+                            <h3>Th&#244;ng tin</h3>
+                            <div class="info-grid" id="server-info">
+                                <div class="info-row"><span>Phi&#234;n b&#7843;n</span><span class="badge badge-accent">v1.0.0</span></div>
+                                <div class="info-row"><span>N&#7873;n t&#7843;ng</span><span id="info-platform">macOS</span></div>
+                                <div class="info-row"><span>Electron</span><span id="info-electron">--</span></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+
+        <!-- Toast Container -->
+        <div class="toast-container"></div>
+
+        <!-- Notification Panel -->
+        <div class="notification-panel" id="notification-panel">
+            <div class="notif-panel-header">
+                <h3>Th&#244;ng b&#225;o</h3>
+                <button class="btn btn-sm" onclick="toggleNotifPanel()">&#10005;</button>
+            </div>
+            <div class="notif-panel-body" id="notif-list">
+                <div class="empty-small">Ch&#432;a c&#243; th&#244;ng b&#225;o</div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/dashboard.js"></script>
+</body>
+</html>

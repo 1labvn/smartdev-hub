@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Tùy chỉnh – SmartDev Hub</title>
+    <style>
+        :root {
+            --bg: #1e293b;
+            --bg-input: #0f172a;
+            --text: #f1f5f9;
+            --text-secondary: #94a3b8;
+            --text-muted: #64748b;
+            --accent: #3b82f6;
+            --accent-hover: #2563eb;
+            --border: #334155;
+            --radius: 8px;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', system-ui, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            padding: 24px;
+            -webkit-user-select: none;
+            user-select: none;
+            -webkit-font-smoothing: antialiased;
+        }
+        input, select { -webkit-user-select: text; user-select: text; }
+        .pref-title {
+            font-size: 16px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--border);
+        }
+        .pref-tabs {
+            display: flex;
+            gap: 0;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+        }
+        .pref-tab {
+            padding: 8px 20px;
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--text-secondary);
+            background: none;
+            border: none;
+            cursor: pointer;
+            border-bottom: 2px solid transparent;
+            transition: all 0.15s;
+        }
+        .pref-tab:hover { color: var(--text); }
+        .pref-tab.active { color: var(--accent); border-bottom-color: var(--accent); }
+        .pref-panel { display: none; }
+        .pref-panel.active { display: block; }
+        .pref-group {
+            margin-bottom: 18px;
+        }
+        .pref-group label {
+            display: block;
+            font-size: 13px;
+            color: var(--text-secondary);
+            margin-bottom: 5px;
+            font-weight: 500;
+        }
+        .pref-group input[type="text"],
+        .pref-group input[type="password"],
+        .pref-group input[type="url"],
+        .pref-group select {
+            width: 100%;
+            padding: 8px 12px;
+            background: var(--bg-input);
+            color: var(--text);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            font-size: 13px;
+            outline: none;
+        }
+        .pref-group input:focus, .pref-group select:focus { border-color: var(--accent); }
+        .pref-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+        }
+        .pref-row-label { font-size: 13px; }
+        .pref-row-desc { font-size: 11px; color: var(--text-muted); margin-top: 2px; }
+        .toggle {
+            position: relative;
+            width: 40px;
+            height: 22px;
+            background: #475569;
+            border-radius: 11px;
+            cursor: pointer;
+            transition: background 0.2s;
+            border: none;
+            padding: 0;
+        }
+        .toggle.on { background: var(--accent); }
+        .toggle::after {
+            content: '';
+            position: absolute;
+            top: 2px;
+            left: 2px;
+            width: 18px;
+            height: 18px;
+            background: #fff;
+            border-radius: 50%;
+            transition: transform 0.2s;
+        }
+        .toggle.on::after { transform: translateX(18px); }
+        .btn-bar {
+            display: flex;
+            gap: 8px;
+            justify-content: flex-end;
+            margin-top: 20px;
+            padding-top: 14px;
+            border-top: 1px solid var(--border);
+        }
+        .btn {
+            padding: 7px 18px;
+            border-radius: var(--radius);
+            border: 1px solid var(--border);
+            background: var(--bg-input);
+            color: var(--text);
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: 500;
+        }
+        .btn:hover { border-color: var(--accent); }
+        .btn-primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+        .btn-primary:hover { background: var(--accent-hover); }
+        .version-info { font-size: 11px; color: var(--text-muted); text-align: center; margin-top: 20px; }
+    </style>
+</head>
+<body>
+    <div class="pref-title">Tùy chỉnh</div>
+
+    <div class="pref-tabs">
+        <button class="pref-tab active" onclick="showTab('general')">Chung</button>
+        <button class="pref-tab" onclick="showTab('server')">Kết nối</button>
+        <button class="pref-tab" onclick="showTab('appearance')">Giao diện</button>
+    </div>
+
+    <!-- General Tab -->
+    <div id="tab-general" class="pref-panel active">
+        <div class="pref-row">
+            <div>
+                <div class="pref-row-label">Thu nhỏ vào khay hệ thống</div>
+                <div class="pref-row-desc">Giữ ứng dụng chạy trong thanh menu khi đóng cửa sổ</div>
+            </div>
+            <button class="toggle on" id="toggle-tray" onclick="toggleSwitch('toggle-tray','minimizeToTray')"></button>
+        </div>
+        <div class="pref-row">
+            <div>
+                <div class="pref-row-label">Luôn ở trên cùng</div>
+                <div class="pref-row-desc">Giữ cửa sổ ở trên tất cả cửa sổ khác</div>
+            </div>
+            <button class="toggle" id="toggle-top" onclick="toggleSwitch('toggle-top','alwaysOnTop')"></button>
+        </div>
+        <div class="pref-row">
+            <div>
+                <div class="pref-row-label">Tự động khởi động</div>
+                <div class="pref-row-desc">Tự động mở khi đăng nhập vào máy</div>
+            </div>
+            <button class="toggle" id="toggle-autostart" onclick="toggleSwitch('toggle-autostart','autoStart')"></button>
+        </div>
+        <div class="pref-row">
+            <div>
+                <div class="pref-row-label">Khởi động ẩn</div>
+                <div class="pref-row-desc">Chỉ hiện icon trên thanh menu khi khởi động</div>
+            </div>
+            <button class="toggle" id="toggle-startmin" onclick="toggleSwitch('toggle-startmin','startMinimized')"></button>
+        </div>
+    </div>
+
+    <!-- Server Tab -->
+    <div id="tab-server" class="pref-panel">
+        <div class="pref-group">
+            <label>URL Server</label>
+            <input type="url" id="pref-server-url" placeholder="http://192.168.68.103:8420">
+        </div>
+        <div class="pref-group">
+            <label>API Token</label>
+            <input type="password" id="pref-api-token" placeholder="Nhập API token...">
+        </div>
+        <div class="pref-group">
+            <label>Ngôn ngữ</label>
+            <select id="pref-lang">
+                <option value="vi">Tiếng Việt</option>
+                <option value="en">English</option>
+            </select>
+        </div>
+    </div>
+
+    <!-- Appearance Tab -->
+    <div id="tab-appearance" class="pref-panel">
+        <div class="pref-group">
+            <label>Giao diện</label>
+            <select id="pref-theme">
+                <option value="dark">Tối (Dark)</option>
+                <option value="light">Sáng (Light)</option>
+                <option value="auto">Tự động (Auto)</option>
+            </select>
+        </div>
+    </div>
+
+    <div class="btn-bar">
+        <button class="btn" onclick="window.close()">Hủy</button>
+        <button class="btn btn-primary" onclick="savePrefs()">Lưu</button>
+    </div>
+
+    <div class="version-info" id="version-info">1LAB SmartDev Hub</div>
+
+    <script>
+        let config = {};
+
+        async function init() {
+            config = await window.smartdev.getConfig();
+            const v = await window.smartdev.getVersion();
+            document.getElementById('version-info').textContent = `1LAB SmartDev Hub v${v.app} · Electron ${v.electron}`;
+
+            document.getElementById('pref-server-url').value = config.serverUrl || '';
+            document.getElementById('pref-api-token').value = config.apiToken || '';
+            document.getElementById('pref-lang').value = config.language || 'vi';
+            document.getElementById('pref-theme').value = config.theme || 'dark';
+
+            setToggle('toggle-tray', config.minimizeToTray !== false);
+            setToggle('toggle-top', !!config.alwaysOnTop);
+            setToggle('toggle-autostart', !!config.autoStart);
+            setToggle('toggle-startmin', !!config.startMinimized);
+        }
+
+        function showTab(name) {
+            document.querySelectorAll('.pref-panel').forEach(p => p.classList.remove('active'));
+            document.querySelectorAll('.pref-tab').forEach(t => t.classList.remove('active'));
+            document.getElementById('tab-' + name).classList.add('active');
+            event.target.classList.add('active');
+        }
+
+        function setToggle(id, on) {
+            const el = document.getElementById(id);
+            if (on) el.classList.add('on');
+            else el.classList.remove('on');
+        }
+
+        function toggleSwitch(id, key) {
+            const el = document.getElementById(id);
+            el.classList.toggle('on');
+            config[key] = el.classList.contains('on');
+        }
+
+        async function savePrefs() {
+            config.serverUrl = document.getElementById('pref-server-url').value.trim();
+            config.apiToken = document.getElementById('pref-api-token').value.trim();
+            config.language = document.getElementById('pref-lang').value;
+            config.theme = document.getElementById('pref-theme').value;
+            await window.smartdev.saveConfig(config);
+            window.close();
+        }
+
+        init();
+    </script>
+</body>
+</html>

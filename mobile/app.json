@@ -1,0 +1,23 @@
+{
+  "expo": {
+    "name": "SmartDev Hub",
+    "slug": "smartdev-hub",
+    "version": "1.0.0",
+    "orientation": "default",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "automatic",
+    "splash": {
+      "backgroundColor": "#0f172a"
+    },
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.smartdev.hub"
+    },
+    "android": {
+      "adaptiveIcon": {
+        "backgroundColor": "#0f172a"
+      },
+      "package": "com.smartdev.hub"
+    }
+  }
+}

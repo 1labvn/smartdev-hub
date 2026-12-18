@@ -1,0 +1,51 @@
+# SmartDev Hub - Project Definitions
+# ====================================
+# Define all projects you want to manage here.
+#
+# Each project has:
+#   repo:        GitHub repo (owner/name)
+#   branch:      Branch to track (default: main)
+#   auto_sync:   Auto-pull on changes (default: true)
+#   auto_deploy: Auto-deploy on push (default: false)
+#   run_cmd:     Command to start the project
+#   build_cmd:   Build command before deploy
+#   deploy_cmd:  Deploy command
+#   port:        Port the project runs on
+#   env:         Environment variables
+#   docker:      Use Docker container (default: false)
+#   health_url:  URL to check if project is healthy
+
+projects:
+  # Example project - uncomment and modify:
+  #
+  # my-webapp:
+  #   repo: "myuser/my-webapp"
+  #   branch: "main"
+  #   auto_sync: true
+  #   auto_deploy: true
+  #   run_cmd: "npm start"
+  #   build_cmd: "npm ci && npm run build"
+  #   deploy_cmd: "pm2 restart my-webapp"
+  #   port: 3000
+  #   env:
+  #     NODE_ENV: "production"
+  #     DATABASE_URL: "postgresql://localhost:5432/mydb"
+  #   health_url: "http://localhost:3000/health"
+  #
+  # my-api:
+  #   repo: "myuser/my-api"
+  #   branch: "main"
+  #   auto_sync: true
+  #   auto_deploy: true
+  #   run_cmd: "python -m uvicorn main:app --host 0.0.0.0 --port 8000"
+  #   build_cmd: "pip install -r requirements.txt"
+  #   deploy_cmd: "systemctl restart my-api"
+  #   port: 8000
+  #   docker: true
+  #   health_url: "http://localhost:8000/health"
+  #
+  # my-bot:
+  #   repo: "myuser/my-bot"
+  #   branch: "main"
+  #   run_cmd: "python bot.py"
+  #   auto_deploy: true

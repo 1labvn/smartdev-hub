@@ -1,0 +1,13 @@
+[Unit]
+Description=SmartDev Hub GPU Monitor
+After=network.target
+
+[Service]
+Type=simple
+User=mimi
+ExecStart=/home/mimi/gpu-monitor.sh
+Restart=always
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target

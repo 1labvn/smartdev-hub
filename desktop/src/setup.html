@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>SmartDev Hub - Setup</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+            background: #0f172a; color: #f1f5f9;
+            display: flex; align-items: center; justify-content: center;
+            min-height: 100vh; padding: 20px;
+            -webkit-app-region: drag;
+        }
+        .setup-card {
+            background: #1e293b; border-radius: 16px; padding: 40px;
+            max-width: 420px; width: 100%; border: 1px solid #334155;
+            -webkit-app-region: no-drag;
+        }
+        h1 { font-size: 28px; font-weight: 800; margin-bottom: 8px; text-align: center; }
+        .subtitle { color: #94a3b8; text-align: center; margin-bottom: 32px; }
+        label { display: block; font-size: 13px; color: #94a3b8; margin-bottom: 6px; font-weight: 500; }
+        input {
+            width: 100%; padding: 12px 14px; background: #0f172a; color: #f1f5f9;
+            border: 1px solid #334155; border-radius: 10px; font-size: 15px; margin-bottom: 16px;
+        }
+        input:focus { outline: none; border-color: #3b82f6; }
+        .btn {
+            width: 100%; padding: 14px; background: #3b82f6; color: #fff; border: none;
+            border-radius: 10px; font-size: 16px; font-weight: 600; cursor: pointer;
+            transition: background 0.15s;
+        }
+        .btn:hover { background: #2563eb; }
+        .btn:active { transform: scale(0.98); }
+        .help { color: #64748b; font-size: 12px; text-align: center; margin-top: 20px; line-height: 1.5; }
+    </style>
+</head>
+<body>
+    <div class="setup-card">
+        <h1>SmartDev Hub</h1>
+        <p class="subtitle">Connect to your server</p>
+
+        <label>Server URL</label>
+        <input type="url" id="server-url" placeholder="http://your-server:8420">
+
+        <label>API Token</label>
+        <input type="password" id="api-token" placeholder="Your API token (optional)">
+
+        <button class="btn" onclick="connect()">Connect</button>
+
+        <p class="help">
+            Enter the URL and token of your SmartDev Hub server.<br>
+            The server runs on your Ubuntu machine at port 8420.
+        </p>
+    </div>
+
+    <script>
+        (async () => {
+            if (window.smartdev) {
+                const config = await window.smartdev.getConfig();
+                if (config.serverUrl) document.getElementById('server-url').value = config.serverUrl;
+                if (config.apiToken) document.getElementById('api-token').value = config.apiToken;
+            }
+        })();
+
+        async function connect() {
+            const serverUrl = document.getElementById('server-url').value.trim();
+            const apiToken = document.getElementById('api-token').value.trim();
+
+            if (!serverUrl) { alert('Please enter the server URL'); return; }
+
+            if (window.smartdev) {
+                await window.smartdev.saveConfig({ serverUrl, apiToken });
+            } else {
+                localStorage.setItem('smartdev_server', serverUrl);
+                localStorage.setItem('smartdev_token', apiToken);
+                window.location.href = serverUrl;
+            }
+        }
+    </script>
+</body>
+</html>

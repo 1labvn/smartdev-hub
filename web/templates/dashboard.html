@@ -1,0 +1,1249 @@
+﻿<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>SmartDev Hub</title>
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="theme-color" content="#0f172a">
+    <link rel="manifest" href="/static/manifest.json">
+    <link rel="stylesheet" href="/static/css/dashboard.css?v=11">
+</head>
+<body>
+    <div id="app">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-top">
+                <nav class="sidebar-nav">
+                    <a class="nav-item active" data-page="dashboard" onclick="switchPage('dashboard')">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+                        <span>Trang ch&#7911;</span>
+                    </a>
+                    <a class="nav-item" data-page="projects" onclick="switchPage('projects')">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+                        <span>D&#7921; &#225;n</span>
+                    </a>
+                    <a class="nav-item" data-page="logs" onclick="switchPage('logs')">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+                        <span>Nh&#7853;t k&#253; & Terminal</span>
+                    </a>
+                    <a class="nav-item" data-page="ai" onclick="switchPage('ai')">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+                        <span>Tr&#242; chuy&#7879;n AI</span>
+                    </a>
+                    <a class="nav-item" data-page="claude" onclick="switchPage('claude')">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+                        <span>Claude Code</span>
+                    </a>
+                    <a class="nav-item" data-page="github" onclick="switchPage('github')">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 00-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0020 4.77 5.07 5.07 0 0019.91 1S18.73.65 16 2.48a13.38 13.38 0 00-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 005 4.77a5.44 5.44 0 00-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 009 18.13V22"/></svg>
+                        <span>&#272;&#7891;ng b&#7897; GitHub</span>
+                    </a>
+                    <a class="nav-item" data-page="files" onclick="switchPage('files')">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 19a2 2 0 01-2 2H4a2 2 0 01-2-2V5a2 2 0 012-2h5l2 3h9a2 2 0 012 2z"/></svg>
+                        <span>Qu&#7843;n l&#253; t&#7879;p</span>
+                    </a>
+                    <a class="nav-item" data-page="security" onclick="switchPage('security')">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                        <span>B&#7843;o m&#7853;t</span>
+                    </a>
+                    <a class="nav-item" data-page="settings" onclick="switchPage('settings')">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg>
+                        <span>C&#224;i &#273;&#7863;t</span>
+                    </a>
+                </nav>
+            </div>
+            <div class="sidebar-bottom">
+                <div class="server-info-box">
+                    <div class="server-status-line">
+                        <span class="status-dot dot-green" id="sidebar-status-dot"></span>
+                        <span id="sidebar-server-status">M&#225;y ch&#7911; &#273;&#227; k&#7871;t n&#7889;i</span>
+                    </div>
+                    <div class="server-detail" id="sidebar-os">Ubuntu 22.04 LTS</div>
+                    <div class="server-detail" id="sidebar-ip">IP: --</div>
+                    <div class="server-detail">1LAB - SmartDev Hub</div>
+                    <div class="server-version">v1.0.0</div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <div class="main-wrapper">
+            <!-- Top Header -->
+            <header class="topbar">
+                <div class="topbar-left">
+                    <button class="sidebar-toggle" onclick="toggleSidebar()" title="Toggle Sidebar">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+                    </button>
+                    <div class="topbar-brand">
+                        <span class="brand-logo">1LAB</span>
+                        <span class="brand-name">SmartDev Hub</span>
+                    </div>
+                    <div class="topbar-status">
+                        <span class="status-indicator" id="topbar-server-status">
+                            <span class="status-dot dot-green"></span>
+                            Server: <span class="status-text-green">K&#7871;t n&#7889;i</span>
+                        </span>
+                        <span class="status-indicator" id="topbar-ws-status">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12.55a11 11 0 0114.08 0"/><path d="M1.42 9a16 16 0 0121.16 0"/><path d="M8.53 16.11a6 6 0 016.95 0"/><circle cx="12" cy="20" r="1"/></svg>
+                            WebSocket: <span class="status-text-green">K&#7871;t n&#7889;i</span>
+                        </span>
+                    </div>
+                </div>
+                <div class="topbar-right">
+                    <button class="topbar-btn" id="notification-btn" title="Notifications">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 01-3.46 0"/></svg>
+                        <span class="notification-badge" id="notif-badge">0</span>
+                    </button>
+                    <button class="topbar-btn theme-toggle" onclick="toggleTheme()" title="Toggle Theme">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" id="theme-icon"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
+                    </button>
+                    <div class="user-menu">
+                        <div class="user-avatar">A</div>
+                        <span class="user-name">admin</span>
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Page Content -->
+            <main class="main-content">
+                <!-- ===== Dashboard Page ===== -->
+                <div id="page-dashboard" class="page active">
+                    <div class="page-header">
+                        <div>
+                            <h1 class="page-title">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+                                Trang chủ
+                            </h1>
+                            <p class="page-subtitle">1LAB - SmartDev Hub &middot; Quản lý dự án từ xa & Nền tảng phát triển AI</p>
+                        </div>
+                        <div class="page-actions">
+                            <button class="btn btn-icon" onclick="fetchSystemStats()" title="Làm mới">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 11-2.12-9.36L23 10"/></svg>
+                            </button>
+                            <button class="btn btn-outline" onclick="syncAll()">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 11-2.12-9.36L23 10"/></svg>
+                                Đồng bộ tất cả
+                            </button>
+                        </div>
+                    </div>
+                    <div class="system-status-bar">
+                        <div class="status-card">
+                            <div class="status-card-icon cpu-icon">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><line x1="9" y1="1" x2="9" y2="4"/><line x1="15" y1="1" x2="15" y2="4"/><line x1="9" y1="20" x2="9" y2="23"/><line x1="15" y1="20" x2="15" y2="23"/><line x1="20" y1="9" x2="23" y2="9"/><line x1="20" y1="14" x2="23" y2="14"/><line x1="1" y1="9" x2="4" y2="9"/><line x1="1" y1="14" x2="4" y2="14"/></svg>
+                            </div>
+                            <div class="status-card-info">
+                                <span class="status-card-label">CPU</span>
+                                <span class="status-card-value" id="cpu-usage">--%</span>
+                            </div>
+                            <div class="status-card-bar"><div class="bar-fill bar-green" id="cpu-bar" style="width:0%"></div></div>
+                        </div>
+                        <div class="status-card">
+                            <div class="status-card-icon ram-icon">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="6" width="20" height="12" rx="2"/><line x1="6" y1="6" x2="6" y2="18"/><line x1="10" y1="6" x2="10" y2="18"/><line x1="14" y1="6" x2="14" y2="18"/><line x1="18" y1="6" x2="18" y2="18"/></svg>
+                            </div>
+                            <div class="status-card-info">
+                                <span class="status-card-label">RAM</span>
+                                <span class="status-card-value" id="ram-usage">--%</span>
+                            </div>
+                            <div class="status-card-bar"><div class="bar-fill bar-blue" id="ram-bar" style="width:0%"></div></div>
+                        </div>
+                        <div class="status-card">
+                            <div class="status-card-icon disk-icon">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
+                            </div>
+                            <div class="status-card-info">
+                                <span class="status-card-label">SSD</span>
+                                <span class="status-card-value" id="disk-usage">--%</span>
+                            </div>
+                            <div class="status-card-bar"><div class="bar-fill bar-blue" id="disk-bar" style="width:0%"></div></div>
+                        </div>
+                        <div class="status-card" id="hdd-card" style="display:none">
+                            <div class="status-card-icon disk-icon">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="2"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="1"/></svg>
+                            </div>
+                            <div class="status-card-info">
+                                <span class="status-card-label">HDD</span>
+                                <span class="status-card-value" id="hdd-usage">--%</span>
+                            </div>
+                            <div class="status-card-bar"><div class="bar-fill bar-purple" id="hdd-bar" style="width:0%"></div></div>
+                        </div>
+                        <div class="status-card" id="net-card">
+                            <div class="status-card-icon net-icon">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12.55a11 11 0 0114.08 0"/><path d="M1.42 9a16 16 0 0121.16 0"/><path d="M8.53 16.11a6 6 0 016.95 0"/><circle cx="12" cy="20" r="1"/></svg>
+                            </div>
+                            <div class="status-card-info">
+                                <span class="status-card-label">M&#7841;ng</span>
+                                <span class="status-card-value" id="net-speed">--</span>
+                                <span class="status-card-sub" id="net-traffic">&#8593;-- &#8595;--</span>
+                            </div>
+                        </div>
+                        <div class="status-card" id="gpu-card" style="display:none">
+                            <div class="status-card-icon gpu-icon">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><line x1="9" y1="2" x2="9" y2="4"/><line x1="15" y1="2" x2="15" y2="4"/><line x1="9" y1="20" x2="9" y2="22"/><line x1="15" y1="20" x2="15" y2="22"/><line x1="2" y1="9" x2="4" y2="9"/><line x1="2" y1="15" x2="4" y2="15"/><line x1="20" y1="9" x2="22" y2="9"/><line x1="20" y1="15" x2="22" y2="15"/></svg>
+                            </div>
+                            <div class="status-card-info">
+                                <span class="status-card-label">GPU</span>
+                                <span class="status-card-value" id="gpu-usage">--%</span>
+                                <span class="status-card-sub" id="gpu-name">--</span>
+                            </div>
+                            <div class="status-card-bar"><div class="bar-fill bar-orange" id="gpu-bar" style="width:0%"></div></div>
+                        </div>
+                        <div class="status-card">
+                            <div class="status-card-icon uptime-icon">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                            </div>
+                            <div class="status-card-info">
+                                <span class="status-card-label">Hoạt động</span>
+                                <span class="status-card-value" id="uptime-value">--</span>
+                            </div>
+                        </div>
+                        <div class="status-card">
+                            <div class="status-card-icon projects-icon">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 19a2 2 0 01-2 2H4a2 2 0 01-2-2V5a2 2 0 012-2h5l2 3h9a2 2 0 012 2z"/></svg>
+                            </div>
+                            <div class="status-card-info">
+                                <span class="status-card-label">Dự án</span>
+                                <span class="status-card-value" id="projects-count">0 / 0</span>
+                            </div>
+                        </div>
+                        <div class="status-card">
+                            <div class="status-card-icon security-icon">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                            </div>
+                            <div class="status-card-info">
+                                <span class="status-card-label">Bảo mật</span>
+                                <span class="status-card-value">
+                                    <span class="badge badge-success" id="security-badge">An toàn</span>
+                                </span>
+                            </div>
+                        </div>
+                        <div class="status-card">
+                            <div class="status-card-icon power-icon">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+                            </div>
+                            <div class="status-card-info">
+                                <span class="status-card-label">Điện năng</span>
+                                <span class="status-card-value" id="power-usage">--W</span>
+                                <span class="status-card-sub" id="power-monthly">--đ/th</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="project-grid" id="project-list">
+                        <div class="empty-state">
+                            <p>Chưa có dự án nào được cấu hình.</p>
+                            <p>Vào trang <strong>Dự án</strong> và nhấn <strong>+ Thêm dự án</strong> để bắt đầu.</p>
+                        </div>
+                    </div>
+                    <div class="activity-section">
+                        <div class="activity-header">
+                            <h2 class="section-title">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+                                Hoạt động gần đây
+                            </h2>
+                            <div class="activity-filters">
+                                <button class="filter-btn active" onclick="filterActivity('all')">Tất cả</button>
+                                <button class="filter-btn" onclick="filterActivity('deploy')">Deploy</button>
+                                <button class="filter-btn" onclick="filterActivity('sync')">Sync</button>
+                                <button class="filter-btn" onclick="filterActivity('build')">Build</button>
+                                <button class="filter-btn" onclick="filterActivity('security')">Bảo mật</button>
+                                <button class="filter-btn" onclick="filterActivity('error')">Lỗi</button>
+                            </div>
+                        </div>
+                        <div class="activity-list" id="activity-list">
+                            <div class="activity-empty">Chưa có hoạt động nào</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ===== Projects Page ===== -->
+                <div id="page-projects" class="page">
+                    <div class="page-header">
+                        <div>
+                            <h1 class="page-title">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+                                Dự án
+                            </h1>
+                            <p class="page-subtitle">Quản lý, chạy, build và deploy dự án trên server</p>
+                        </div>
+                        <div class="page-actions">
+                            <button class="btn btn-icon" onclick="fetchProjects()" title="Làm mới">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 11-2.12-9.36L23 10"/></svg>
+                            </button>
+                            <button class="btn btn-primary" onclick="showProjectModal()">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                                Thêm dự án
+                            </button>
+                        </div>
+                    </div>
+                    <div class="projects-toolbar">
+                        <div class="search-box">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                            <input type="text" id="project-search" placeholder="Tìm kiếm dự án (tên, mô tả, port...)" oninput="filterProjects()">
+                        </div>
+                        <div class="filter-tabs" id="project-filter-tabs">
+                            <button class="filter-tab active" data-filter="all" onclick="setProjectFilter('all')">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+                                Tất cả <span class="filter-count" id="count-all">0</span>
+                            </button>
+                            <button class="filter-tab" data-filter="running" onclick="setProjectFilter('running')">
+                                <span class="status-dot dot-green"></span>
+                                Đang chạy <span class="filter-count" id="count-running">0</span>
+                            </button>
+                            <button class="filter-tab" data-filter="stopped" onclick="setProjectFilter('stopped')">
+                                <span class="status-dot dot-red"></span>
+                                Đã dừng <span class="filter-count" id="count-stopped">0</span>
+                            </button>
+                            <button class="filter-tab" data-filter="building" onclick="setProjectFilter('building')">
+                                <span class="status-dot dot-yellow"></span>
+                                Đang build <span class="filter-count" id="count-building">0</span>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="project-grid" id="project-list-full"></div>
+                </div>
+
+                <!-- ===== Logs & Terminal Page ===== -->
+                <div id="page-logs" class="page">
+                    <div class="page-header">
+                        <div>
+                            <h1 class="page-title">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+                                Nhật ký & Terminal
+                            </h1>
+                            <p class="page-subtitle">Xem nhật ký thời gian thực, lọc và truy cập terminal server</p>
+                        </div>
+                    </div>
+                    <div class="sub-tabs">
+                        <button class="sub-tab active" onclick="switchSubTab('logs', 'log-logs')">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+                            Nhật ký
+                        </button>
+                        <button class="sub-tab" onclick="switchSubTab('logs', 'log-terminal')">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+                            Terminal
+                        </button>
+                        <button class="sub-tab" onclick="switchSubTab('logs', 'log-system')">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83"/></svg>
+                            Nhật ký hệ thống
+                        </button>
+                    </div>
+                    <div class="logs-split-view">
+                        <!-- Logs Panel -->
+                        <div class="logs-panel" id="log-logs">
+                            <div class="panel-toolbar">
+                                <div class="toolbar-left">
+                                    <span class="toolbar-label">Dự án</span>
+                                    <select id="log-project-select" onchange="loadProjectLogs()">
+                                        <option value="">Tất cả dự án</option>
+                                    </select>
+                                    <div class="live-toggle">
+                                        <span class="status-dot dot-green"></span>
+                                        <span>Trực tiếp</span>
+                                        <label class="switch"><input type="checkbox" id="log-live-toggle" checked><span class="slider"></span></label>
+                                    </div>
+                                </div>
+                                <div class="toolbar-right">
+                                    <div class="log-filters">
+                                        <button class="filter-btn small active" onclick="filterLog('all')">Tất cả</button>
+                                        <button class="filter-btn small info" onclick="filterLog('info')">INFO</button>
+                                        <button class="filter-btn small warn" onclick="filterLog('warn')">WARN</button>
+                                        <button class="filter-btn small error" onclick="filterLog('error')">ERROR</button>
+                                    </div>
+                                    <input type="text" class="search-input-sm" placeholder="Tìm kiếm trong nhật ký..." id="log-search">
+                                    <button class="btn btn-sm" onclick="clearLogs()">Xóa</button>
+                                    <button class="btn btn-sm" onclick="downloadLogs()">Tải về</button>
+                                </div>
+                            </div>
+                            <div class="terminal-output log-viewer" id="logs-output"></div>
+                            <div class="logs-footer">
+                                <span id="log-line-count">0 dòng</span>
+                                <span id="log-size">0 KB</span>
+                                <label class="log-autoscroll">
+                                    <input type="checkbox" checked id="log-autoscroll-check"> Tự cuộn
+                                </label>
+                            </div>
+                        </div>
+                        <!-- Terminal Panel -->
+                        <div class="terminal-panel" id="log-terminal" style="display:none">
+                            <div class="panel-toolbar">
+                                <div class="toolbar-left">
+                                    <span class="toolbar-label">Terminal (Server)</span>
+                                    <select id="terminal-shell">
+                                        <option value="bash">Shell: bash</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="terminal-container-full">
+                                <div class="terminal-output" id="terminal-output"></div>
+                                <div class="terminal-input-row">
+                                    <span class="terminal-prompt">$</span>
+                                    <input type="text" id="terminal-input" placeholder="Nhập lệnh..." onkeydown="if(event.key==='Enter')execCommand()">
+                                    <button class="btn btn-primary btn-sm" onclick="execCommand()">Chạy</button>
+                                </div>
+                            </div>
+                            <div class="quick-commands">
+                                <span class="qc-label">
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+                                    Lệnh nhanh
+                                </span>
+                                <button class="qc-btn" onclick="quickCmd('htop')">htop</button>
+                                <button class="qc-btn" onclick="quickCmd('docker ps')">docker ps</button>
+                                <button class="qc-btn" onclick="quickCmd('docker logs -f')">docker logs -f</button>
+                                <button class="qc-btn" onclick="quickCmd('df -h')">df -h</button>
+                                <button class="qc-btn" onclick="quickCmd('free -h')">free -h</button>
+                                <button class="qc-btn" onclick="quickCmd('nvidia-smi')">nvidia-smi</button>
+                            </div>
+                        </div>
+                        <!-- System Logs Panel -->
+                        <div class="logs-panel" id="log-system" style="display:none">
+                            <div class="panel-toolbar">
+                                <span class="toolbar-label">Nhật ký hệ thống</span>
+                                <button class="btn btn-sm" onclick="loadSystemLogs()">Làm mới</button>
+                            </div>
+                            <div class="terminal-output log-viewer" id="system-logs-output">Đang tải nhật ký hệ thống...</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ===== AI Chat Page ===== -->
+                <div id="page-ai" class="page">
+                    <div class="page-header">
+                        <div>
+                            <h1 class="page-title">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+                                Trò chuyện AI
+                            </h1>
+                            <p class="page-subtitle">Trợ lý AI cho phát triển, gỡ lỗi, viết code và quản lý dự án</p>
+                        </div>
+                    </div>
+                    <div class="ai-chat-layout">
+                        <div class="ai-chat-main">
+                            <div class="ai-chat-toolbar">
+                                <div class="toolbar-left">
+                                    <span class="toolbar-label">Nhà cung cấp:</span>
+                                    <select id="ai-provider-select" onchange="switchAIProvider()">
+                                        <option value="claude">Claude</option>
+                                    </select>
+                                    <span class="toolbar-label">Mô hình:</span>
+                                    <select id="ai-model-select">
+                                        <option value="claude-sonnet-4-20250514">claude-sonnet-4-20250514</option>
+                                    </select>
+                                    <span class="badge badge-success" id="ai-connection-badge">Đã kết nối</span>
+                                </div>
+                                <div class="toolbar-right">
+                                    <button class="btn btn-sm btn-icon" title="Cuộc trò chuyện mới">+</button>
+                                    <button class="btn btn-sm btn-icon" title="Lịch sử">
+                                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                                    </button>
+                                    <button class="btn btn-sm btn-icon" title="Cài đặt">
+                                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/></svg>
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="chat-messages" id="chat-messages">
+                                <div class="chat-welcome">
+                                    <div class="chat-welcome-icon">
+                                        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="1.5"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+                                    </div>
+                                    <h3>Chào mừng đến với Trò chuyện AI</h3>
+                                    <p>Đặt câu hỏi, viết code, gỡ lỗi hoặc quản lý dự án của bạn.</p>
+                                </div>
+                            </div>
+                            <div class="chat-input-area">
+                                <div class="chat-input-row">
+                                    <input type="text" id="chat-input" placeholder="Hỏi bất kỳ điều gì, viết code hoặc dán code... (Shift + Enter để xuống dòng)" onkeydown="if(event.key==='Enter'&&!event.shiftKey)sendChat()">
+                                    <div class="chat-input-actions">
+                                        <select id="chat-mode-select">
+                                            <option value="code">{} Code</option>
+                                            <option value="chat">Trò chuyện</option>
+                                        </select>
+                                        <button class="btn btn-primary btn-send" onclick="sendChat()">
+                                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="ai-chat-sidebar">
+                            <div class="ai-sidebar-section">
+                                <h3 class="sidebar-section-title">
+                                    Nhà cung cấp AI
+                                    <button class="btn btn-sm btn-icon" onclick="showProviderModal()" title="Thêm nhà cung cấp">+</button>
+                                </h3>
+                                <div id="ai-providers-list" class="ai-providers-list">
+                                    <div class="ai-provider-item active">
+                                        <div class="provider-icon claude-icon">
+                                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg>
+                                        </div>
+                                        <div class="provider-info">
+                                            <span class="provider-name">Claude</span>
+                                            <span class="provider-status connected">Đã kết nối</span>
+                                        </div>
+                                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--green)" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="ai-sidebar-section">
+                                <h3 class="sidebar-section-title">Phiên hiện tại</h3>
+                                <div class="session-info">
+                                    <div class="session-row"><span class="session-label">Dự án:</span><span id="ai-session-project">--</span></div>
+                                    <div class="session-row"><span class="session-label">Mô hình:</span><span id="ai-session-model">--</span></div>
+                                    <div class="session-row"><span class="session-label">Tokens:</span><span id="ai-session-tokens">0</span></div>
+                                </div>
+                            </div>
+                            <div class="ai-sidebar-section">
+                                <h3 class="sidebar-section-title">
+                                    Lịch sử trò chuyện
+                                    <button class="btn btn-sm btn-icon" title="Tìm kiếm">
+                                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                                    </button>
+                                </h3>
+                                <div id="chat-history-list" class="chat-history-list">
+                                    <div class="chat-history-empty">Chưa có lịch sử trò chuyện</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ===== Claude Code Page ===== -->
+                <div id="page-claude" class="page">
+                    <div class="page-header">
+                        <div>
+                            <h1 class="page-title">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+                                Claude Code
+                                <span class="badge badge-accent">Beta</span>
+                            </h1>
+                            <p class="page-subtitle">Chạy Claude trên server để phát triển, tái cấu trúc và tự động hóa dự án</p>
+                        </div>
+                    </div>
+                    <div class="claude-layout">
+                        <div class="claude-main">
+                            <div class="claude-mode-tabs">
+                                <button class="claude-mode active" id="mode-single" onclick="setClaudeMode('single')">
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                                    Lệnh đơn
+                                    <small>Chạy lệnh cho 1 dự án</small>
+                                </button>
+                                <button class="claude-mode" id="mode-multi" onclick="setClaudeMode('multi')">
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+                                    Nhiều dự án
+                                    <small>Chạy cho nhiều dự án</small>
+                                </button>
+                                <button class="claude-mode" id="mode-auto" onclick="setClaudeMode('auto')">
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+                                    Tự động
+                                    <small>Tự chia nhỏ và thực thi từng bước</small>
+                                </button>
+                            </div>
+                            <div class="claude-form">
+                                <div class="claude-form-row">
+                                    <div class="form-group">
+                                        <label>Dự án *</label>
+                                        <select id="claude-project"><option value="">Chọn dự án...</option></select>
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Mô hình</label>
+                                        <select id="claude-model">
+                                            <option value="claude-sonnet-4-20250514">Claude Sonnet</option>
+                                            <option value="claude-opus-4-20250514">Claude Opus</option>
+                                        </select>
+                                    </div>
+                                    <div class="form-group" id="claude-steps-group" style="display:none">
+                                        <label>Số bước tối đa: <span id="claude-steps-val">5</span></label>
+                                        <input type="range" id="claude-steps" min="1" max="20" value="5" oninput="document.getElementById('claude-steps-val').textContent=this.value">
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label>Lệnh / Yêu cầu *</label>
+                                    <textarea id="claude-input" rows="4" placeholder="Mô tả những gì Claude cần thực hiện..."></textarea>
+                                    <div class="textarea-footer">
+                                        <span id="claude-char-count">0 / 4000</span>
+                                    </div>
+                                </div>
+                                <div id="claude-multi-select" style="display:none">
+                                    <label>Chọn dự án:</label>
+                                    <select id="claude-projects-multi" multiple size="4"></select>
+                                </div>
+                                <div class="claude-form-actions">
+                                    <button class="btn btn-sm">
+                                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21.44 11.05l-9.19 9.19a6 6 0 01-8.49-8.49l9.19-9.19a4 4 0 015.66 5.66l-9.2 9.19a2 2 0 01-2.83-2.83l8.49-8.48"/></svg>
+                                        Đính kèm
+                                    </button>
+                                    <button class="btn btn-sm">Mẫu</button>
+                                    <button class="btn btn-sm" onclick="clearClaudeOutput()">Xóa</button>
+                                    <button class="btn btn-primary" onclick="runClaude()">
+                                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                                        Chạy
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="claude-execution" id="claude-execution" style="display:none">
+                                <div class="execution-header">
+                                    <div class="execution-info">
+                                        <span class="execution-spinner"></span>
+                                        <span class="execution-title">Đang thực thi...</span>
+                                        <span class="execution-detail" id="claude-exec-detail">Step 1 / 5</span>
+                                    </div>
+                                    <div class="execution-progress">
+                                        <div class="progress-bar"><div class="progress-fill" id="claude-progress" style="width:0%"></div></div>
+                                        <span id="claude-progress-text">0%</span>
+                                    </div>
+                                    <button class="btn btn-sm btn-danger" onclick="stopClaude()">Dừng</button>
+                                </div>
+                            </div>
+                            <div class="claude-output-tabs">
+                                <button class="sub-tab active" onclick="switchClaudeTab('exec-log')">Nhật ký thực thi</button>
+                                <button class="sub-tab" onclick="switchClaudeTab('exec-result')">Kết quả</button>
+                                <button class="sub-tab" onclick="switchClaudeTab('exec-files')">Tệp thay đổi (0)</button>
+                                <button class="sub-tab" onclick="switchClaudeTab('exec-summary')">Tóm tắt</button>
+                            </div>
+                            <div class="terminal-output" id="claude-output" style="min-height:200px"></div>
+                        </div>
+                        <div class="claude-sidebar">
+                            <div class="ai-sidebar-section">
+                                <h3 class="sidebar-section-title">Phiên đang chạy (0)</h3>
+                                <div id="claude-sessions-list" class="sessions-list">
+                                    <div class="empty-small">Không có phiên nào đang chạy</div>
+                                </div>
+                            </div>
+                            <div class="ai-sidebar-section">
+                                <h3 class="sidebar-section-title">Chi tiết phiên</h3>
+                                <div id="claude-session-detail" class="session-info">
+                                    <div class="empty-small">Chọn một phiên</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ===== GitHub Sync Page ===== -->
+                <div id="page-github" class="page">
+                    <div class="page-header">
+                        <div>
+                            <h1 class="page-title">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 00-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0020 4.77 5.07 5.07 0 0019.91 1S18.73.65 16 2.48a13.38 13.38 0 00-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 005 4.77a5.44 5.44 0 00-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 009 18.13V22"/></svg>
+                                Đồng bộ GitHub
+                            </h1>
+                            <p class="page-subtitle">Đồng bộ mã nguồn, theo dõi thay đổi và tự động deploy từ GitHub</p>
+                        </div>
+                        <div class="page-actions">
+                            <button class="btn btn-primary" onclick="syncAll()">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 11-2.12-9.36L23 10"/></svg>
+                                Đồng bộ tất cả
+                            </button>
+                        </div>
+                    </div>
+                    <div class="github-summary-bar">
+                        <div class="summary-card"><div class="summary-icon">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 19a2 2 0 01-2 2H4a2 2 0 01-2-2V5a2 2 0 012-2h5l2 3h9a2 2 0 012 2z"/></svg>
+                        </div><div class="summary-info"><span class="summary-value" id="gh-total">0</span><span class="summary-label">Tổng dự án</span></div></div>
+                        <div class="summary-card"><div class="summary-icon">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 11-2.12-9.36L23 10"/></svg>
+                        </div><div class="summary-info"><span class="summary-value" id="gh-autosync">0</span><span class="summary-label">Tự động đồng bộ (BẬT)</span></div></div>
+                        <div class="summary-card"><div class="summary-icon text-orange">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                        </div><div class="summary-info"><span class="summary-value text-orange" id="gh-needsync">0</span><span class="summary-label">Cần đồng bộ</span></div></div>
+                    </div>
+                    <div class="github-table-section">
+                        <h3 class="section-title">Đồng bộ dự án (GitHub)</h3>
+                        <div class="table-responsive">
+                            <table class="data-table" id="github-sync-table">
+                                <thead>
+                                    <tr>
+                                        <th>#</th>
+                                        <th>Dự án</th>
+                                        <th>Nhánh</th>
+                                        <th>Đồng bộ lần cuối</th>
+                                        <th>Trạng thái</th>
+                                        <th>Hành động</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="github-sync-tbody">
+                                    <tr><td colspan="6" class="empty-cell">Đang tải trạng thái đồng bộ...</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ===== Files Page ===== -->
+                <div id="page-files" class="page">
+                    <div class="page-header">
+                        <div>
+                            <h1 class="page-title">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 19a2 2 0 01-2 2H4a2 2 0 01-2-2V5a2 2 0 012-2h5l2 3h9a2 2 0 012 2z"/></svg>
+                                Qu&#7843;n l&#253; t&#7879;p
+                            </h1>
+                            <p class="page-subtitle">Duy&#7879;t, qu&#7843;n l&#253; t&#7879;p v&#224; &#7893; &#273;&#297;a tr&#234;n server</p>
+                        </div>
+                    </div>
+
+                    <!-- Disk Overview -->
+                    <div class="disk-overview" id="disk-overview">
+                        <div class="section-title">&#7892; &#273;&#297;a</div>
+                        <div class="disk-cards" id="disk-cards"></div>
+                    </div>
+
+                    <!-- File Browser -->
+                    <div class="file-browser">
+                        <div class="file-toolbar">
+                            <div class="breadcrumb" id="file-breadcrumb"></div>
+                            <div class="file-actions-bar">
+                                <button class="btn btn-sm" onclick="browseFiles(currentBrowsePath)" title="L&#224;m m&#7899;i">
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 11-2.12-9.36L23 10"/></svg>
+                                </button>
+                                <button class="btn btn-sm btn-primary" onclick="showMkdirModal()">
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 19a2 2 0 01-2 2H4a2 2 0 01-2-2V5a2 2 0 012-2h5l2 3h9a2 2 0 012 2z"/><line x1="12" y1="11" x2="12" y2="17"/><line x1="9" y1="14" x2="15" y2="14"/></svg>
+                                    T&#7841;o th&#432; m&#7909;c
+                                </button>
+                            </div>
+                        </div>
+                        <div class="file-table-wrap">
+                            <table class="data-table file-table">
+                                <thead>
+                                    <tr>
+                                        <th style="width:40px"></th>
+                                        <th>T&#234;n</th>
+                                        <th>K&#237;ch th&#432;&#7899;c</th>
+                                        <th>S&#7917;a &#273;&#7893;i</th>
+                                        <th>Quy&#7873;n</th>
+                                        <th style="width:100px">Thao t&#225;c</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="file-table-body">
+                                    <tr><td colspan="6" class="empty-cell">Ch&#7885;n &#7893; &#273;&#297;a &#273;&#7875; duy&#7879;t t&#7879;p...</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Mkdir Modal -->
+                <div id="mkdir-modal" class="modal" onclick="if(event.target===this)closeMkdirModal()">
+                    <div class="modal-content modal-sm">
+                        <div class="modal-header">
+                            <h3>T&#7841;o th&#432; m&#7909;c m&#7899;i</h3>
+                            <button class="btn btn-sm" onclick="closeMkdirModal()">&#10005;</button>
+                        </div>
+                        <div class="modal-body">
+                            <div class="form-group">
+                                <label>&#272;&#432;&#7901;ng d&#7851;n hi&#7879;n t&#7841;i</label>
+                                <input type="text" id="mkdir-parent" readonly>
+                            </div>
+                            <div class="form-group">
+                                <label>T&#234;n th&#432; m&#7909;c</label>
+                                <input type="text" id="mkdir-name" placeholder="vd: my-project">
+                            </div>
+                            <button class="btn btn-primary btn-block" onclick="createDirectory()">T&#7841;o</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Rename Modal -->
+                <div id="rename-modal" class="modal" onclick="if(event.target===this)closeRenameModal()">
+                    <div class="modal-content modal-sm">
+                        <div class="modal-header">
+                            <h3>&#272;&#7893;i t&#234;n</h3>
+                            <button class="btn btn-sm" onclick="closeRenameModal()">&#10005;</button>
+                        </div>
+                        <div class="modal-body">
+                            <div class="form-group">
+                                <label>T&#234;n m&#7899;i</label>
+                                <input type="text" id="rename-new-name">
+                                <input type="hidden" id="rename-old-path">
+                            </div>
+                            <button class="btn btn-primary btn-block" onclick="renameItem()">&#272;&#7893;i t&#234;n</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ===== Security Page ===== -->
+                <div id="page-security" class="page">
+                    <div class="page-header">
+                        <div>
+                            <h1 class="page-title">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                                Bảo mật
+                            </h1>
+                            <p class="page-subtitle">Giám sát bảo mật, phát hiện mối đe dọa và bảo vệ hệ thống</p>
+                        </div>
+                        <div class="page-actions">
+                            <button class="btn btn-outline" onclick="triggerSecurityScan()">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                                Quét bảo mật
+                            </button>
+                        </div>
+                    </div>
+                    <!-- Security Summary Cards -->
+                    <div class="security-summary">
+                        <div class="sec-card sec-card-green">
+                            <div class="sec-card-icon">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                            </div>
+                            <div class="sec-card-info">
+                                <span class="sec-card-value" id="sec-status-text">Được bảo vệ</span>
+                                <span class="sec-card-label">Trạng thái hệ thống</span>
+                            </div>
+                        </div>
+                        <div class="sec-card">
+                            <div class="sec-card-icon">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                            </div>
+                            <div class="sec-card-info">
+                                <span class="sec-card-value" id="sec-last-scan">Chưa quét</span>
+                                <span class="sec-card-label">Quét lần cuối</span>
+                            </div>
+                        </div>
+                        <div class="sec-card">
+                            <div class="sec-card-icon">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/></svg>
+                            </div>
+                            <div class="sec-card-info">
+                                <span class="sec-card-value" id="sec-threats">0</span>
+                                <span class="sec-card-label">Mối đe dọa</span>
+                            </div>
+                        </div>
+                        <div class="sec-card">
+                            <div class="sec-card-icon">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="5" width="22" height="14" rx="7" ry="7"/><circle cx="8" cy="12" r="3"/></svg>
+                            </div>
+                            <div class="sec-card-info">
+                                <span class="sec-card-value" id="sec-blocked">0</span>
+                                <span class="sec-card-label">IP bị chặn</span>
+                            </div>
+                        </div>
+                        <div class="sec-card">
+                            <div class="sec-card-icon">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+                            </div>
+                            <div class="sec-card-info">
+                                <span class="sec-card-value" id="sec-monitoring">Đang hoạt động</span>
+                                <span class="sec-card-label">Giám sát</span>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Security Content Grid -->
+                    <div class="security-grid">
+                        <!-- Scan Results -->
+                        <div class="security-panel">
+                            <div class="panel-header">
+                                <h3>
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                                    Kết quả quét
+                                </h3>
+                                <button class="btn btn-sm" onclick="triggerSecurityScan()">Quét ngay</button>
+                            </div>
+                            <div class="scan-results" id="scan-results">
+                                <div class="scan-summary" id="scan-summary">
+                                    <div class="scan-stat critical"><span class="scan-stat-count">0</span><span class="scan-stat-label">Nghiêm trọng</span></div>
+                                    <div class="scan-stat high"><span class="scan-stat-count">0</span><span class="scan-stat-label">Cao</span></div>
+                                    <div class="scan-stat medium"><span class="scan-stat-count">0</span><span class="scan-stat-label">Trung bình</span></div>
+                                    <div class="scan-stat low"><span class="scan-stat-count">0</span><span class="scan-stat-label">Thấp</span></div>
+                                    <div class="scan-stat info"><span class="scan-stat-count">0</span><span class="scan-stat-label">Thông tin</span></div>
+                                </div>
+                                <div class="scan-details" id="scan-details">
+                                    <p class="empty-small">Chưa có kết quả quét. Chạy quét bảo mật để kiểm tra hệ thống.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Blocked IPs -->
+                        <div class="security-panel">
+                            <div class="panel-header">
+                                <h3>
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="5" width="22" height="14" rx="7" ry="7"/><circle cx="8" cy="12" r="3"/></svg>
+                                    IP bị chặn
+                                </h3>
+                            </div>
+                            <div id="blocked-ips-list" class="blocked-ips-list">
+                                <p class="empty-small">Không có IP bị chặn</p>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Security Events -->
+                    <div class="security-events-section">
+                        <div class="panel-header">
+                            <h3>
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+                                Sự kiện bảo mật
+                            </h3>
+                            <div class="event-filters">
+                                <button class="filter-btn small active" onclick="filterSecEvents('all')">Tất cả</button>
+                                <button class="filter-btn small" onclick="filterSecEvents('critical')">Nghiêm trọng</button>
+                                <button class="filter-btn small" onclick="filterSecEvents('high')">Cao</button>
+                                <button class="filter-btn small" onclick="filterSecEvents('medium')">Trung bình</button>
+                            </div>
+                        </div>
+                        <div class="events-timeline" id="security-events-list">
+                            <div class="empty-small">Chưa ghi nhận sự kiện bảo mật nào</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ===== Settings Page ===== -->
+                <div id="page-settings" class="page">
+                    <div class="page-header">
+                        <div>
+                            <h1 class="page-title">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg>
+                                Cài đặt
+                            </h1>
+                            <p class="page-subtitle">Cấu hình hệ thống, kết nối, thông báo và giao diện</p>
+                        </div>
+                    </div>
+                    <div class="sub-tabs">
+                        <button class="sub-tab active" onclick="switchSubTab('settings', 'settings-general')">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/></svg>
+                            Chung
+                        </button>
+                        <button class="sub-tab" onclick="switchSubTab('settings', 'settings-ai')">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/></svg>
+                            Nhà cung cấp AI
+                        </button>
+                        <button class="sub-tab" onclick="switchSubTab('settings', 'settings-security')">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                            Bảo mật
+                        </button>
+                        <button class="sub-tab" onclick="switchSubTab('settings', 'settings-integrations')">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+                            Tích hợp
+                        </button>
+                        <button class="sub-tab" onclick="switchSubTab('settings', 'settings-system')">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+                            Hệ thống
+                        </button>
+                    </div>
+                    <!-- General Settings -->
+                    <div class="settings-content" id="settings-general">
+                        <div class="settings-grid">
+                            <div class="settings-card">
+                                <div class="card-header-row">
+                                    <h3>
+                                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+                                        Cấu hình Server
+                                    </h3>
+                                    <span class="badge badge-success">Đã kết nối</span>
+                                </div>
+                                <p class="card-desc">Cấu hình kết nối server</p>
+                                <div class="form-group">
+                                    <label>URL Server *</label>
+                                    <input type="text" value="" placeholder="https://agents.1lab.vn" id="settings-server-url" readonly>
+                                </div>
+                                <div class="form-group">
+                                    <label>API Token</label>
+                                    <div class="input-with-actions">
+                                        <input type="password" id="settings-api-token" placeholder="API Token">
+                                        <button class="btn btn-sm btn-icon" title="Hiện/Ẩn">
+                                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="settings-card">
+                                <h3>
+                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 01-3.46 0"/></svg>
+                                    Cài đặt thông báo
+                                </h3>
+                                <p class="card-desc">Cấu hình kênh thông báo</p>
+                                <div class="notification-item">
+                                    <div class="notif-header">
+                                        <span class="notif-icon telegram">T</span>
+                                        <span>Telegram</span>
+                                        <label class="switch"><input type="checkbox" id="telegram-toggle"><span class="slider"></span></label>
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Bot Token *</label>
+                                        <input type="password" id="telegram-token" placeholder="Nhập bot token">
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Chat ID *</label>
+                                        <input type="text" id="telegram-chat-id" placeholder="Nhập chat ID">
+                                    </div>
+                                </div>
+                                <div class="notification-item">
+                                    <div class="notif-header">
+                                        <span class="notif-icon discord">D</span>
+                                        <span>Discord</span>
+                                        <label class="switch"><input type="checkbox" id="discord-toggle"><span class="slider"></span></label>
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Webhook URL *</label>
+                                        <input type="password" id="discord-webhook" placeholder="Nhập webhook URL">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="settings-grid">
+                            <div class="settings-card">
+                                <div class="card-header-row">
+                                    <h3>
+                                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 00-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0020 4.77"/></svg>
+                                        Cài đặt GitHub
+                                    </h3>
+                                    <span class="badge badge-success">Đã kết nối</span>
+                                </div>
+                                <p class="card-desc">Cấu hình kết nối đồng bộ GitHub</p>
+                                <div class="form-group">
+                                    <label>GitHub Token *</label>
+                                    <input type="password" id="github-token" placeholder="GitHub Personal Access Token">
+                                </div>
+                                <div class="form-group">
+                                    <label>Thư mục làm việc</label>
+                                    <input type="text" id="workspace-dir" placeholder="/data/workspace" readonly>
+                                </div>
+                                <div class="form-group">
+                                    <label>Nhánh mặc định</label>
+                                    <select id="default-branch"><option>main</option><option>develop</option></select>
+                                </div>
+                            </div>
+                            <div class="settings-card">
+                                <h3>
+                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/></svg>
+                                    Giới thiệu
+                                </h3>
+                                <p class="card-desc">Thông tin hệ thống và phiên bản</p>
+                                <div class="info-grid" id="server-info">
+                                    <div class="info-row"><span>Phiên bản</span><span class="badge badge-accent">v1.0.0</span></div>
+                                    <div class="info-row"><span>Tên máy chủ</span><span id="info-hostname">smartdev-hub</span></div>
+                                    <div class="info-row"><span>Địa chỉ IP</span><span id="info-ip">--</span></div>
+                                    <div class="info-row"><span>Hệ điều hành</span><span id="info-os">--</span></div>
+                                    <div class="info-row"><span>Thời gian chạy</span><span id="info-uptime">--</span></div>
+                                </div>
+                                <div class="about-brand">
+                                    <span class="brand-logo-lg">1LAB</span>
+                                    <div>
+                                        <strong>SmartDev Hub</strong><br>
+                                        <small>Quản lý dự án từ xa & Nền tảng phát triển AI</small>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="settings-card theme-card">
+                            <h3>
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
+                                Giao diện
+                            </h3>
+                            <p class="card-desc">Chế độ hiển thị</p>
+                            <div class="theme-options">
+                                <button class="theme-btn" onclick="setThemeMode('light')">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+                                    Sáng
+                                </button>
+                                <button class="theme-btn active" onclick="setThemeMode('dark')">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
+                                    Tối
+                                </button>
+                                <button class="theme-btn" onclick="setThemeMode('auto')">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+                                    Tự động
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- AI Providers Settings -->
+                    <div class="settings-content" id="settings-ai" style="display:none">
+                        <div class="settings-card">
+                            <h3>Nhà cung cấp AI</h3>
+                            <div id="llm-providers-list" class="providers-list"></div>
+                            <button class="btn btn-primary" onclick="showProviderModal()">+ Thêm nhà cung cấp</button>
+                        </div>
+                    </div>
+                    <!-- Security Settings -->
+                    <div class="settings-content" id="settings-security" style="display:none">
+                        <div class="settings-card">
+                            <h3>Cấu hình bảo mật</h3>
+                            <div class="form-group">
+                                <label>Chu kỳ quét tự động (giờ)</label>
+                                <input type="number" value="24" min="1" max="168" id="scan-interval">
+                            </div>
+                            <div class="form-group">
+                                <label>Số lần đăng nhập sai tối đa trước khi chặn</label>
+                                <input type="number" value="5" min="3" max="20" id="max-failed-logins">
+                            </div>
+                            <div class="form-group">
+                                <label>Thời gian chặn (giây)</label>
+                                <input type="number" value="3600" min="300" max="86400" id="block-duration">
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Integrations Settings -->
+                    <div class="settings-content" id="settings-integrations" style="display:none">
+                        <div class="settings-card">
+                            <h3>Tích hợp</h3>
+                            <p class="empty-small">Sắp có: Tích hợp Slack, JIRA, CI/CD</p>
+                        </div>
+                    </div>
+                    <!-- System Settings -->
+                    <div class="settings-content" id="settings-system" style="display:none">
+                        <div class="settings-card">
+                            <h3>Thông tin hệ thống</h3>
+                            <div id="system-info-detail" class="info-grid"></div>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+
+        <!-- Log Modal -->
+        <div id="log-modal" class="modal" onclick="if(event.target===this)closeLogModal()">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3 id="log-modal-title">Nhật ký</h3>
+                    <button class="btn btn-sm" onclick="closeLogModal()">&#10005;</button>
+                </div>
+                <div class="modal-body">
+                    <pre id="log-content" class="log-viewer"></pre>
+                </div>
+            </div>
+        </div>
+
+        <!-- Provider Modal -->
+        <div id="provider-modal" class="modal" onclick="if(event.target===this)closeProviderModal()">
+            <div class="modal-content modal-sm">
+                <div class="modal-header">
+                    <h3>Thêm nhà cung cấp AI</h3>
+                    <button class="btn btn-sm" onclick="closeProviderModal()">&#10005;</button>
+                </div>
+                <div class="modal-body">
+                    <div class="form-group">
+                        <label>Tên</label>
+                        <input type="text" id="provider-name" placeholder="vd: claude, gpt4, ollama">
+                    </div>
+                    <div class="form-group">
+                        <label>Loại</label>
+                        <select id="provider-type" onchange="updateProviderForm()">
+                            <option value="anthropic">Anthropic (Claude)</option>
+                            <option value="openai">OpenAI (GPT)</option>
+                            <option value="ollama">Ollama (Local)</option>
+                        </select>
+                    </div>
+                    <div class="form-group" id="provider-key-group">
+                        <label>API Key</label>
+                        <input type="password" id="provider-api-key" placeholder="Nhập API key">
+                    </div>
+                    <div class="form-group">
+                        <label>Model</label>
+                        <input type="text" id="provider-model" placeholder="vd: claude-sonnet-4-20250514">
+                    </div>
+                    <button class="btn btn-primary btn-block" onclick="addProvider()">Thêm nhà cung cấp</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Project Modal -->
+        <div id="project-modal" class="modal" onclick="if(event.target===this)closeProjectModal()">
+            <div class="modal-content modal-md">
+                <div class="modal-header">
+                    <h3 id="project-modal-title">Thêm dự án mới</h3>
+                    <button class="btn btn-sm" onclick="closeProjectModal()">&#10005;</button>
+                </div>
+                <div class="modal-body">
+                    <div class="ai-config-section" id="ai-config-section">
+                        <label style="display:flex;align-items:center;gap:6px;margin-bottom:8px">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--primary,#6366f1)" stroke-width="2"><path d="M12 2a4 4 0 014 4v2a4 4 0 01-8 0V6a4 4 0 014-4z"/><path d="M6 10v1a6 6 0 0012 0v-1"/><path d="M12 18v4"/></svg>
+                            AI tự cấu hình
+                        </label>
+                        <div style="display:flex;gap:8px">
+                            <input type="text" id="proj-ai-prompt" placeholder="vd: Dự án React dashboard chạy port 3001, repo github rytaz/dashboard" style="flex:1">
+                            <button class="btn btn-primary" onclick="aiConfigProject()" id="ai-config-btn" style="white-space:nowrap">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+                                Tạo
+                            </button>
+                        </div>
+                        <p style="color:var(--text-muted);font-size:11px;margin-top:4px">Mô tả dự án bằng ngôn ngữ tự nhiên, AI sẽ tự điền các trường bên dưới</p>
+                    </div>
+                    <hr style="border-color:var(--border-light);margin:12px 0">
+                    <div class="form-group">
+                        <label>Tên dự án *</label>
+                        <input type="text" id="proj-name" placeholder="vd: my-webapp, ai-gateway">
+                    </div>
+                    <div class="form-group">
+                        <label>GitHub Repo</label>
+                        <input type="text" id="proj-repo" placeholder="vd: username/repo-name">
+                    </div>
+                    <div class="settings-grid" style="margin-bottom:0">
+                        <div class="form-group">
+                            <label>Nhánh</label>
+                            <input type="text" id="proj-branch" placeholder="main" value="main">
+                        </div>
+                        <div class="form-group">
+                            <label>Port</label>
+                            <input type="number" id="proj-port" placeholder="vd: 3000, 8000">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Loại dự án</label>
+                        <select id="proj-type">
+                            <option value="">-- Chọn loại --</option>
+                            <option value="node">Node.js</option>
+                            <option value="python">Python</option>
+                            <option value="react">React</option>
+                            <option value="api">API Backend</option>
+                            <option value="web">Website</option>
+                            <option value="docker">Docker</option>
+                            <option value="other">Khác</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Mô tả</label>
+                        <input type="text" id="proj-desc" placeholder="Mô tả ngắn về dự án">
+                    </div>
+                    <div class="form-group">
+                        <label>Lệnh chạy</label>
+                        <input type="text" id="proj-run-cmd" placeholder="vd: npm start, python main.py">
+                    </div>
+                    <div class="form-group">
+                        <label>Lệnh build</label>
+                        <input type="text" id="proj-build-cmd" placeholder="vd: npm ci && npm run build">
+                    </div>
+                    <div class="form-group">
+                        <label>Lệnh deploy</label>
+                        <input type="text" id="proj-deploy-cmd" placeholder="vd: pm2 restart app">
+                    </div>
+                    <div class="settings-grid" style="margin-bottom:0">
+                        <div class="form-group">
+                            <label>
+                                <input type="checkbox" id="proj-auto-sync" checked> Tự động đồng bộ
+                            </label>
+                        </div>
+                        <div class="form-group">
+                            <label>
+                                <input type="checkbox" id="proj-auto-deploy"> Tự động deploy
+                            </label>
+                        </div>
+                    </div>
+                    <input type="hidden" id="proj-edit-name" value="">
+                    <button class="btn btn-primary btn-block" onclick="saveProject()">Lưu dự án</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Delete Confirm Modal -->
+        <div id="delete-modal" class="modal" onclick="if(event.target===this)closeDeleteModal()">
+            <div class="modal-content modal-sm">
+                <div class="modal-header">
+                    <h3>Xác nhận xóa</h3>
+                    <button class="btn btn-sm" onclick="closeDeleteModal()">&#10005;</button>
+                </div>
+                <div class="modal-body" style="text-align:center">
+                    <p>Bạn có chắc muốn xóa dự án <strong id="delete-project-name"></strong>?</p>
+                    <p style="color:var(--text-muted);font-size:12px">Hành động này không thể hoàn tác. Dự án sẽ bị dừng và xóa khỏi cấu hình.</p>
+                    <div style="display:flex;gap:8px;justify-content:center;margin-top:16px">
+                        <button class="btn" onclick="closeDeleteModal()">Hủy</button>
+                        <button class="btn btn-danger" onclick="confirmDeleteProject()">Xóa dự án</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Sidebar Overlay for Mobile -->
+        <div class="sidebar-overlay" id="sidebar-overlay" onclick="toggleSidebar()"></div>
+    </div>
+
+    <script src="/static/js/dashboard.js?v=11"></script>
+</body>
+</html>

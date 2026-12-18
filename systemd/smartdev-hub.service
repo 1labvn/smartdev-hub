@@ -1,0 +1,28 @@
+[Unit]
+Description=SmartDev Hub - Multi-Project Management Server
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=smartdev
+Group=smartdev
+WorkingDirectory=/opt/smartdev/hub
+Environment=SMARTDEV_CONFIG=/opt/smartdev/hub/config
+Environment=PYTHONUNBUFFERED=1
+ExecStart=/opt/smartdev/venv/bin/python main.py
+Restart=always
+RestartSec=5
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=smartdev-hub
+
+# Security hardening
+NoNewPrivileges=yes
+ProtectSystem=strict
+ReadWritePaths=/opt/smartdev
+ProtectHome=read-only
+PrivateTmp=yes
+
+[Install]
+WantedBy=multi-user.target

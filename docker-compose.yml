@@ -1,0 +1,24 @@
+version: '3.8'
+
+services:
+  smartdev-hub:
+    build: .
+    container_name: smartdev-hub
+    restart: unless-stopped
+    ports:
+      - "8420:8420"
+    volumes:
+      - ./config:/app/config
+      - ./logs:/app/logs
+      - smartdev-workspace:/data/workspace
+    environment:
+      - PYTHONUNBUFFERED=1
+    networks:
+      - smartdev-net
+
+volumes:
+  smartdev-workspace:
+
+networks:
+  smartdev-net:
+    driver: bridge

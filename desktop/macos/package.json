@@ -1,0 +1,49 @@
+{
+  "name": "1lab-smartdev-hub",
+  "version": "1.0.0",
+  "description": "1LAB SmartDev Hub - Remote server management dashboard for macOS",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "build": "electron-builder --mac",
+    "build:dmg": "electron-builder --mac dmg",
+    "build:zip": "electron-builder --mac zip",
+    "pack": "electron-builder --mac --dir"
+  },
+  "build": {
+    "appId": "com.1lab.smartdev-hub",
+    "productName": "1LAB SmartDev Hub",
+    "directories": {
+      "output": "dist"
+    },
+    "mac": {
+      "target": ["dmg", "zip"],
+      "icon": "assets/icon.icns",
+      "category": "public.app-category.developer-tools",
+      "darkModeSupport": true,
+      "hardenedRuntime": true,
+      "gatekeeperAssess": false
+    },
+    "dmg": {
+      "background": "assets/dmg-background.png",
+      "iconSize": 80,
+      "contents": [
+        { "x": 170, "y": 170 },
+        { "x": 430, "y": 170, "type": "link", "path": "/Applications" }
+      ]
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "renderer/**/*",
+      "assets/**/*"
+    ]
+  },
+  "dependencies": {
+    "electron-store": "^10.0.0"
+  },
+  "devDependencies": {
+    "electron": "^33.0.0",
+    "electron-builder": "^25.0.0"
+  }
+}

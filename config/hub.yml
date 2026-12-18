@@ -1,0 +1,29 @@
+# SmartDev Hub - Main Configuration
+# ===================================
+
+server:
+  host: "0.0.0.0"
+  port: 8420
+  secret_key: "CHANGE-ME-TO-RANDOM-SECRET"  # openssl rand -hex 32
+  api_token: "CHANGE-ME-TO-RANDOM-TOKEN"     # Token for API auth
+
+github:
+  token: ""           # GitHub Personal Access Token (classic or fine-grained)
+  webhook_secret: ""  # Secret for GitHub webhook verification
+  username: ""        # Your GitHub username
+  sync_interval: 300  # Seconds between auto-sync (5 min)
+
+workspace:
+  base_dir: "/data/workspace"
+  logs_dir: "/app/logs"
+  deploy_dir: "/data/deploys"
+
+notifications:
+  telegram_bot_token: ""
+  telegram_chat_id: ""
+  discord_webhook_url: ""
+
+defaults:
+  auto_deploy: false
+  branch: "main"
+  deploy_on_push: true
